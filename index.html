@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Scheda D&amp;D</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Scheda D&amp;D">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#e4e7e4;color:#1d2321;font:15px -apple-system,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
+nav{position:-webkit-sticky;position:sticky;top:0;z-index:2;display:-webkit-flex;display:flex;background:#5b1f24;padding-top:20px;padding-top:env(safe-area-inset-top,0px)}
+nav button{-webkit-flex:1;flex:1;border:0;border-bottom:4px solid transparent;background:none;color:#fff;padding:12px 2px;font-size:14px}
+nav button.on{border-color:#e0b85a;font-weight:bold}
+main{max-width:1000px;margin:auto;padding:4px;padding-bottom:40px}
+.p{display:none}.p.on{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:flex-start;align-items:flex-start}
+section{width:100%;padding:4px}
+.box{background:#fff;border:1px solid #9aa39e;border-top:3px solid #5b1f24;border-radius:8px;padding:8px}
+@media(min-width:700px){.h{width:50%}.t{width:33.33%}}
+h2{font:bold 17px Georgia,serif;margin:0 0 8px;color:#5b1f24}
+.r{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+label{display:block;font-size:12px;color:#59625e;padding:3px;-webkit-flex:1;flex:1;min-width:90px}
+input,textarea,select{width:100%;font-size:16px;border:1px solid #bcc3bf;border-radius:5px;padding:6px;background:#f8f9f8;color:#1d2321;-webkit-appearance:none}
+input[type=checkbox]{-webkit-appearance:checkbox;width:22px;height:22px;margin:3px}
+textarea{min-height:110px;line-height:1.4}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.b{background:#5b1f24;color:#fff;border:0;border-radius:6px;padding:10px 12px;margin:3px}
+.dot{width:34px;height:34px;border-radius:17px;border:2px solid #5b1f24;background:#fff;color:#5b1f24;margin:2px;padding:0;font-weight:bold;-webkit-flex-shrink:0;flex-shrink:0}
+.dot.s1,.dot.s2{background:#5b1f24;color:#fff}
+.sk{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.sk span{-webkit-flex:1;flex:1;padding-left:6px}
+.v{font-weight:bold;font-size:18px;min-width:34px;text-align:right}
+.big{text-align:center;font-size:22px;font-weight:bold}
+.mod{font:bold 30px Georgia,serif;min-width:70px;text-align:center}
+.row{border-bottom:2px solid #d5dad7;padding:5px 0}
+body{background:#0f1117;color:#eceef4;font-size:17px;font-family:-apple-system,"Helvetica Neue",Helvetica,sans-serif}
+nav{position:fixed;top:auto;bottom:0;left:0;right:0;background:#191c25;border-top:1px solid #2c3040;padding:4px 4px 6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{border:0;border-radius:14px;color:#8d93a8;font-size:13px;padding:6px 2px}
+nav button i{display:block;font-style:normal;font-size:23px}
+nav button.on{background:#2b2f45;color:#fff}
+main{padding-top:8px}
+#off{color:#8d93a8;padding-bottom:110px}
+.box{background:#191c25;border:0;border-radius:18px;padding:14px;border:1px solid rgba(127,127,127,.25)}
+section{padding:6px}
+h2{font:bold 19px -apple-system,"Helvetica Neue",Helvetica,sans-serif;color:#a5a9ff}
+label{color:#9aa0b4;font-size:14px}
+input,textarea,select{font-size:18px;background:#252937;color:#fff;border:1px solid #343a4d;border-radius:12px;padding:10px}
+.b{background:#6366f1;border-radius:14px;padding:13px 18px;font-weight:bold}
+.dot{width:40px;height:40px;border-radius:20px;border:2px solid #6366f1;background:#252937;color:#fff}
+.dot.s1,.dot.s2{background:#6366f1}
+.v{font-size:21px}.big{font-size:27px}.mod{font:bold 36px -apple-system,Helvetica,sans-serif}
+.row{border-color:#2c3040}
+#rit{display:block;width:170px;height:170px;border-radius:24px;margin:0 auto 8px;object-fit:cover;background:#252937}
+.ph{line-height:170px;text-align:center;color:#8d93a8}
+.p.on{-webkit-align-items:stretch;align-items:stretch}
+section{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+section>.box{-webkit-flex:1 0 auto;flex:1 0 auto}
+.r{-webkit-align-items:flex-end;align-items:flex-end}
+input,select{height:48px}input[type=checkbox]{height:22px}
+.g3>label,.g4>label,.id>label{min-width:0;-webkit-flex:0 0 50%;flex:0 0 50%}
+.g3>label{-webkit-flex-basis:33.33%;flex-basis:33.33%;text-align:center}
+.id>label:first-child{-webkit-flex-basis:100%;flex-basis:100%}
+@media(min-width:700px){.g4>label{-webkit-flex-basis:25%;flex-basis:25%}}
+.top{display:-webkit-flex;display:flex}
+.rit{position:relative;width:118px;-webkit-flex-shrink:0;flex-shrink:0;margin:3px 6px 3px 3px;border-radius:14px;overflow:hidden;background:#252937;border:1px solid #343a4d}
+.rit img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.rit span{position:absolute;top:50%;margin-top:-22px;width:100%;text-align:center;color:#8d93a8}
+.rit input{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0}
+.rit button{position:absolute;top:4px;right:4px;width:30px;height:30px;border:0;border-radius:15px;background:rgba(0,0,0,.65);color:#fff}
+.id{-webkit-flex:1;flex:1;min-width:0;-webkit-align-content:space-between;align-content:space-between}
+@media(min-width:700px){.rit{width:150px;min-height:180px}.id{-webkit-align-content:space-around;align-content:space-around}}
+button.v{background:#252937;color:#fff;border:0;border-radius:10px;padding:6px 10px;min-width:52px;margin:2px 0}
+button.big{display:block;width:100%}
+.chip{border:1px solid #343a4d;background:#252937;color:#fff;border-radius:20px;padding:9px 13px;margin:3px}
+.sp{width:100%;text-align:left;background:none;border:0;color:#fff;padding:10px 2px}
+#bar{height:18px;border-radius:9px;background:#252937;overflow:hidden}#bar i{display:block;height:100%}
+.fl{position:fixed;right:10px;z-index:3;width:50px;height:50px;border-radius:25px;border:0;color:#fff;font-weight:bold;bottom:90px}
+#modo{bottom:148px}
+#toast{display:none;position:fixed;z-index:4;left:10px;right:70px;bottom:90px;background:#fff;color:#111;padding:14px;border-radius:14px;font-weight:bold}
+nav button{min-width:0;font-size:11px}@media(min-width:700px){nav button{font-size:14px}}
+.tb{display:block;width:100%;padding:0;border:0;background:none}.tb img{display:block;width:100%;border-radius:12px}
+.tb.full{position:fixed;top:0;left:0;width:100%;height:100%;z-index:9;background:#000}.tb.full img{height:100%;object-fit:contain;border-radius:0}
+.arm{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;white-space:nowrap;font-size:13px;margin-bottom:8px}
+.arm .r{margin:0!important;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;-webkit-align-items:center;align-items:center}.arm input[type=checkbox]{width:18px;height:18px;margin:0 3px 0 0}
+.line{display:-webkit-flex;display:flex;-webkit-align-items:flex-end;align-items:flex-end}
+.line .sp{-webkit-flex:1;flex:1;min-width:0}
+.x{width:34px;height:48px;-webkit-flex-shrink:0;flex-shrink:0;border:0;background:none;color:#ef4444;font-size:18px;padding:0}
+.inv>label{min-width:0;-webkit-flex:1;flex:1}.inv>label:first-child{-webkit-flex:2.2;flex:2.2}
+.coins>label{min-width:0;-webkit-flex:1 1 0;flex:1 1 0;padding:2px;text-align:center;font-size:11px}.coins input{padding:4px 1px;text-align:center;font-size:15px;-moz-appearance:textfield}.coins input::-webkit-inner-spin-button{-webkit-appearance:none}
+.abil{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:8px}.abil>div{-webkit-flex:1;flex:1;text-align:center}
+.mod{display:inline-block;width:84px;height:84px;min-width:0;line-height:78px;border-radius:42px;border:3px solid;}
+#pg{-webkit-flex:1;flex:1;min-width:0}
+.palco{position:relative;width:190px;height:190px;margin:0 auto}.palco svg{width:190px;height:190px}
+.palco b{position:absolute;top:0;left:0;width:100%;line-height:200px;text-align:center;font-size:52px}
+#dpalco p{text-align:center;margin:4px;font-weight:bold}
+svg polygon,svg rect,svg path{fill:rgba(127,127,127,.12);stroke:currentColor;stroke-width:3;stroke-linejoin:round}
+.palco svg path{stroke-opacity:.3}
+.gira{-webkit-animation:gira .9s ease-out;animation:gira .9s ease-out}
+@-webkit-keyframes gira{0%{-webkit-transform:rotate(0) scale(.5)}70%{-webkit-transform:rotate(620deg) scale(1.1)}100%{-webkit-transform:rotate(720deg) scale(1)}}
+@keyframes gira{0%{transform:rotate(0) scale(.5)}70%{transform:rotate(620deg) scale(1.1)}100%{transform:rotate(720deg) scale(1)}}
+.dadi{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.dado{width:33.33%;background:none;border:0;color:inherit;padding:10px 0;font-weight:bold}.dado svg{display:block;width:56px;height:56px;margin:0 auto 4px}
+.slots{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}.slot{width:33.33%;padding:3px;background:none;border:0;color:inherit}
+.sl{border:2px solid transparent;border-radius:14px;height:108px;padding:8px 2px;text-align:center;overflow:hidden}
+.sl i{display:block;font-style:normal;font-size:32px;margin-bottom:4px}.sl span{display:block;font-size:12px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}.sl em{display:block;font-style:normal;font-size:11px;opacity:.75;margin-top:2px}
+.vuoto i{opacity:.35}.vuoto span{opacity:.5;font-weight:normal}.cw{padding:4px 0;font-weight:bold}
+input.v{width:68px;height:38px;padding:2px;text-align:center;font-size:18px;font-weight:bold;-webkit-flex-shrink:0;flex-shrink:0;margin:2px 0 2px 6px}
+.cf .sp{padding:12px 2px}.cd{padding:2px 6px 12px 22px;font-size:15px;line-height:1.45}.fut{opacity:.45}
+.tb2{width:100%;border-collapse:collapse;font-size:13px}.tb2 td,.tb2 th{padding:6px 4px;border-bottom:1px solid rgba(127,127,127,.3);text-align:center}.tb2 td:last-child{text-align:left}.tb2 .cur{background:rgba(127,127,127,.22);font-weight:bold}
+@media(max-width:699px){nav button{font-size:10px}nav button i{font-size:21px}}
+.tg{font-size:11px;opacity:.65;margin-left:8px;font-weight:normal}
+.pg{font-size:12px;opacity:.65;margin:8px 0 6px}
+#hud{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top,0px));font-size:16px;white-space:nowrap;overflow:hidden}
+.hb{width:38px;height:34px;border:0;border-radius:10px;font-size:22px;color:#fff;padding:0}.hv{background:none;border:0;color:inherit;font-size:17px;padding:0 2px}.hi{margin-left:auto}.hi+.hi{margin-left:0}
+</style><style id="col"></style></head><body>
+<nav id="nav"></nav><div id="toast"></div><button class="fl" id="undo" aria-label="Annulla">↶</button><header id="hud"><button class="hb" data-hp="-1" aria-label="Meno 1 PF">−</button><button class="hv" data-t="Combattimento">❤ <b id="hpf"></b></button><button class="hb" data-hp="1" aria-label="Più 1 PF">+</button><span class="hi">🛡 <b id="hca"></b></span><span class="hi">⚡ <b id="hini"></b></span><span class="hi">🏃 <b id="hvel"></b></span></header><main id="m"></main><p id="off" style="text-align:center;font-size:13px">Preparazione per l’uso offline…</p>
+<script>
+(function(){
+var S={},canSave=true,slot=0,tot=1,raf=window.requestAnimationFrame?function(f){return window.requestAnimationFrame(f)}:function(f){return setTimeout(f,0)},QC={},LI={},cqt=0,sT=0;
+function $q(s){var r=QC[s];if(r===undefined)r=QC[s]=m.querySelector(s);return r}
+function key(i){return i?'scheda55_'+i:'scheda55'}
+function leggi(i){try{return JSON.parse(localStorage.getItem(key(i)))||{}}catch(e){return {}}}
+try{slot=+localStorage.getItem('scheda55_cur')||0;tot=Math.max(1,+localStorage.getItem('scheda55_n')||1)}catch(e){canSave=false}
+var KEY=key(slot);S=leggi(slot);loadImg();
+var ab=[['for','Forza',[['Atletica']]],['des','Destrezza',[['Acrobazia'],['Furtività'],['Rapidità di mano']]],['cos','Costituzione',[]],['int','Intelligenza',[['Arcano'],['Indagare'],['Natura'],['Religione'],['Storia']]],['sag','Saggezza',[['Addestrare animali'],['Intuizione'],['Medicina'],['Percezione'],['Sopravvivenza']]],['car','Carisma',[['Inganno'],['Intimidire'],['Intrattenere'],['Persuasione']]]];
+function v(k,d){return S[k]===undefined?(d===undefined?'':d):S[k]}
+function cnt(k,d){return S[k]===undefined?d:n(k)}
+function n(k){return parseInt(S[k],10)||0}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function inp(k,l,num){return '<label>'+l+'<input data-k="'+k+'"'+(num?' type="number" pattern="-?[0-9]*"':'')+' value="'+esc(v(k))+'"></label>'}
+function area(k,l){return '<label style="width:100%">'+l+'<textarea data-k="'+k+'">'+esc(v(k))+'</textarea></label>'}
+function chk(k,l){return '<span class="r" style="margin-right:8px"><input type="checkbox" data-k="'+k+'"'+(S[k]?' checked':'')+'>'+l+'</span>'}
+function box(t,h,c){return '<section class="'+(c||'')+'"><div class="box"><h2>'+t+'</h2>'+h+'</div></section>'}
+function btn(a,l){return '<button class="b" data-a="'+a+'">'+l+'</button>'}
+function out(id){return '<input class="v" data-o="'+id+'" data-ov="'+id+'">'}
+function ovi(id,l){return '<label>'+l+'<input class="big" data-o="'+id+'" data-ov="'+id+'"></label>'}
+function prof(k,name,id,max){var s=n(k);return '<div class="sk"><button class="dot s'+s+'" data-p="'+k+'" data-max="'+max+'">'+(s==2?'M':s?'✓':'')+'</button><span>'+name+'</span>'+out(id)+'</div>'}
+function pips(k,total){var h='',i;for(i=1;i<=total;i++)h+='<button class="dot'+(n(k)>=i?' s1':'')+'" data-pip="'+k+'" data-i="'+i+'">'+(n(k)>=i?'✕':'')+'</button>';return h}
+
+var pages={};
+pages.Scheda=function(){
+var h='<section><div class="box"><div class="top"><div class="rit">'+(S.rit?'<img alt="Ritratto del personaggio" src="'+esc(S.rit)+'">':'<span>＋<br>Ritratto</span>')+'<input type="file" accept="image/*" id="foto" aria-label="Scegli il ritratto">'+(S.rit?'<button data-a="togli" aria-label="Rimuovi ritratto">✕</button>':'')+'</div><div class="r id">'+inp('nome','Nome del personaggio')+inp('classe','Classe')+inp('livello','Livello',1)+'</div></div><div class="r g4">'+inp('sottoclasse','Sottoclasse')+inp('specie','Specie')+inp('background','Background')+inp('xp','Punti esperienza',1)+'</div></div></section>';
+h+=box('Valori principali','<div class="r g3"><label>Competenza<input class="big" data-o="bc" data-ov="bc"></label><label>Iniziativa<input class="big" data-o="ini" data-ov="ini"></label><label>Perc. passiva<input class="big" data-o="pp" data-ov="pp"></label></div><div class="r g4">'+inp('vel','Velocità (m)')+inp('taglia','Taglia')+inp('iniB','Extra iniziativa',1)+inp('ppB','Extra percezione',1)+'</div>'+chk('isp','Ispirazione eroica'));
+for(var i=0;i<6;i++){var a=ab[i],s=prof('ts_'+a[0],'<b>Tiro salvezza</b>','ts_'+a[0],1);for(var j=0;j<a[2].length;j++){var q=a[2][j][0];s+=prof('ab_'+q,q,'ab_'+q,2)}
+h+=box(a[1],'<div class="abil"><div><span class="mod" data-o="m_'+a[0]+'"></span></div>'+inp(a[0],'Punteggio',1)+'</div>'+s,'t')}
+h+=box('Addestramento e competenze','<div class="arm">Armature:'+chk('aL','Leggere')+chk('aM','Medie')+chk('aP','Pesanti')+chk('aS','Scudi')+'</div>'+area('armiC','Armi')+area('strum','Strumenti'));
+return h+'<p style="padding:4px;font-size:13px">Pallino: tocca per segnare la competenza (✓); toccalo ancora sulle abilità per la maestria (M). Tocca un valore per modificarlo a mano (bordo colorato = valore manuale); svuota la casella per tornare al calcolo automatico.</p>'};
+
+pages.Combattimento=function(){
+var h='';
+h+=box('Difesa','<div class="r">'+ovi('ca','Classe Armatura')+'</div><div class="r">'+inp('dvTipo','Tipo di Dado Vita (es. d8)')+inp('dvMax','Dadi Vita massimi',1)+inp('dvSp','Spesi',1)+'</div><div class="r"><b>TS morte, successi</b>'+pips('ok',3)+'</div><div class="r"><b>TS morte, fallimenti</b>'+pips('ko',3)+'</div>'+btn('breve','Riposo breve')+btn('lungo','Riposo lungo'),'h');
+var w='';for(var i=0;i<6;i++)w+='<div class="r row">'+inp('wn'+i,'Nome')+inp('wb'+i,'Bonus att. / CD')+inp('wd'+i,'Danni e tipo')+inp('wo'+i,'Note')+'</div>';
+h+=box('Armi e trucchetti da danno',w);
+return h+box('Privilegi di classe',area('priv','Privilegi (annota anche gli usi rimasti)'))+box('Tratti della specie',area('tratti','Tratti'),'h')+box('Talenti',tkHtml()+area('talenti','Note sui talenti'),'h')};
+
+pages.Magia=function(){
+var o='<option value="">Nessuna</option>',i;for(i=3;i<6;i++)o+='<option value="'+ab[i][0]+'"'+(S.incAb==ab[i][0]?' selected':'')+'>'+ab[i][1]+'</option>';
+var h=box('Incantesimi','<label>Caratteristica da incantatore<select data-k="incAb">'+o+'</select></label><div class="r"><label>Modificatore<input class="big" data-o="im" data-ov="im"></label><label>CD tiro salvezza<input class="big" data-o="cd" data-ov="cd"></label><label>Bonus di attacco<input class="big" data-o="att" data-ov="att"></label></div>','h');
+var max=[4,3,3,3,3,2,2,1,1],sl='';for(i=0;i<9;i++)sl+='<div class="r row"><b style="width:62px">Liv. '+(i+1)+'</b>'+pips('slot'+i,max[i])+'</div>';
+h+=box('Slot incantesimo (tocca quelli spesi)',sl,'h');
+var c=cnt('nInc',8),l=[],sp=btn('filtro',soloC?'Mostra tutti':'Solo concentrazione');for(i=0;i<c;i++)l.push(i);
+l.sort(function(a,b){var x=S['in'+a]?n('il'+a):99,y=S['in'+b]?n('il'+b):99;return x-y||a-b});
+for(var j=0;j<c;j++){i=l[j];if(soloC&&!S['ic'+i])continue;sp+='<div class="row"><div class="line"><button class="sp" data-sp="'+i+'">'+(ap[i]?'▾ ':'▸ ')+(S['in'+i]?'Liv. '+n('il'+i)+' · '+esc(S['in'+i])+(S['ic'+i]?' (C)':''):'Spazio vuoto')+'</button>'+xb('inc',i)+'</div>';if(ap[i])sp+='<div class="r g4">'+inp('il'+i,'Livello',1)+inp('in'+i,'Nome')+inp('it'+i,'Tempo di lancio')+inp('ig'+i,'Gittata')+inp('io'+i,'Note')+'</div><div class="r">'+chk('ic'+i,'Concentrazione')+chk('ir'+i,'Rituale')+chk('im'+i,'Materiale')+'</div>';sp+='</div>'}
+return h+box('Trucchetti e incantesimi preparati',sp+btn('piu','Aggiungi incantesimo'))};
+
+pages.Zaino=function(){
+return box('Equipaggiamento',area('equip','Oggetti')+'<b>Sintonia con oggetti magici</b><div class="r">'+inp('s1','Oggetto 1')+inp('s2','Oggetto 2')+inp('s3','Oggetto 3')+'</div>')+box('Monete','<div class="r">'+'</div><div class="line coins">'+coin('mr','Rame')+coin('ma','Argento')+coin('me','Electrum')+coin('mo','Oro')+coin('mp','Platino')+'</div><div class="r g3">'+inp('mq','Quantità',1)+'<label>Moneta<select data-k="mt">'+['mo','ma','mr','me','mp'].map(function(c){return '<option value="'+c+'"'+(S.mt==c?' selected':'')+'>'+c.toUpperCase()+'</option>'}).join('')+'</select></label></div>'+btn('incassa','Aggiungi')+btn('spendi','Spendi'))+box('Aspetto',area('aspetto','Descrizione'),'h')+box('Storia e personalità',area('storia','Storia')+inp('allin','Allineamento'),'h')+box('Lingue',area('lingue','Lingue conosciute'))};
+
+var cur='Scheda',m=document.getElementById('m');
+function draw(){QC={};var h='',k;var ic={Scheda:'📜',Combattimento:'⚔️',Magia:'✨',Zaino:'🎒',Note:'📝',Dadi:'🎲',Classe:'📖',Opzioni:'⚙️'};for(k in pages)h+='<button data-t="'+k+'"'+(k==cur?' class="on"':'')+'><i>'+ic[k]+'</i>'+(k=='Combattimento'?'Combatt.':k)+'</button>';document.getElementById('nav').innerHTML=h;m.innerHTML='<div class="p on">'+pages[cur]()+'</div>';document.getElementById('undo').style.display=cur=='Dadi'?'none':'block';calcNow()}
+function mod(k){return S[k]?Math.floor((n(k)-10)/2):0}
+function sg(x){return (x>=0?'+':'')+x}
+function set(id,x){var e=$q('[data-o="'+id+'"]');if(!e)return;if(e.tagName=='INPUT'){var o=S['ov_'+id];if(e!==document.activeElement)e.value=o!==undefined?(NOSG.indexOf(id)<0?sg(o):o):x;e.className=e.className.replace(' ov','')+(o!==undefined?' ov':'')}else e.textContent=x}
+function calc(){if(!cqt)cqt=raf(function(){cqt=0;calcNow()})}
+function calcNow(){var l=Math.min(20,Math.max(1,n('livello'))),bc=S.ov_bc!==undefined?n('ov_bc'):2+Math.floor((l-1)/4),i,j;BCN=bc;
+set('bc',sg(bc));set('ini',sg(mod('des')+n('iniB')));set('pp',10+mod('sag')+bc*n('ab_Percezione')+n('ppB'));
+for(i=0;i<6;i++){var a=ab[i];set('m_'+a[0],sg(mod(a[0])));set('ts_'+a[0],sg(mod(a[0])+bc*n('ts_'+a[0])));for(j=0;j<a[2].length;j++){var k='ab_'+a[2][j][0];set(k,sg(mod(a[0])+bc*n(k)))}}
+var c=S.incAb;var q,p=0;for(q=0;q<Math.max(3,n('nRis'));q++)set('rim'+q,'Rimasti '+Math.max(0,n('rm'+q)-n('ru'+q))+'/'+n('rm'+q));
+for(q=0;q<cnt('nObj',4);q++)p+=n('oq'+q)*(parseFloat(String(v('op'+q)).replace(',','.'))||0);set('peso',Math.round(p*10)/10+' kg');
+var bar=$q('#bar i');if(bar){var f=n('pfMax')?Math.min(1,n('pf')/n('pfMax')):0;bar.style.width=f*100+'%';bar.style.background=f>.5?'#22c55e':f>.25?'#eab308':'#ef4444';set('vita',n('pf')+' / '+n('pfMax')+(n('pfT')?' (+'+n('pfT')+')':''))}
+var C=S.col||'#6366f1',B=BG[bgi()],L=B[4],T=L?'#161821':'#eceef4',G=L?'#4d5366':'#a7adc0';
+var css='.b,.dot.s1,.dot.s2,.chip.on,nav button.on,.fl{background:'+C+'}.dot,.mod{border-color:'+C+'}h2{color:'+C+'}body{background:'+B[1]+';color:'+T+'}.box,nav{background:'+B[2]+';border-color:'+B[3]+'}input,textarea,select,.chip,.rit,#bar,.mod{background:'+B[3]+';color:'+T+';border-color:'+B[3]+'}.mod{border-color:'+C+'}.sp{color:'+T+'}label,nav button{color:'+G+'}nav button.on{color:#fff}.row{border-color:'+B[3]+'}';
+css+='.slot.sel .sl{border-color:'+C+'}.ov{border:2px solid '+C+'!important}.sl{background:'+B[3]+'}';
+css+='#hud{background:'+B[2]+';color:'+T+';border-bottom:1px solid '+B[3]+'}.hb{background:'+C+'}';
+if(S.stile=='med')css+=MED(L,C);
+var MC=L?['9a4a1f','5f6878','5c7a12','8a6500','1d6f8c']:['e0925a','d5dbe6','cfe070','ffcc33','8fdcf2'];['mr','ma','me','mo','mp'].forEach(function(c,i){css+='input[data-coin="'+c+'"]{color:#'+MC[i]+';font-weight:bold}'});
+if(css!==lastCss){lastCss=css;document.getElementById('col').textContent=css}if(String(m.style.zoom||1)!=String(S.zoom||1))m.style.zoom=S.zoom||1;
+var ca=caTot(),eq,nm,tx,r,ne=0,bt;set('ca',ca);set('ca2',ca);
+for(eq=0;eq<SL.length;eq++){var sk=SL[eq][0];nm=S[ef(sk,'n')]||'';bt=$q('[data-slot="'+sk+'"]');if(bt)bt.className='slot'+(slotSel==sk?' sel':'')+(nm?'':' vuoto');set('n_'+sk,nm||'Vuoto');tx='';
+if(sk=='arm')tx=nm?({L:'Leggera',M:'Media',P:'Pesante'}[S.eq_arm_t]||''):'';
+else if(sk=='scu')tx=nm?sg(2+n('eq_scu_m'))+' CA':'';
+else if(sk.charAt(0)=='w'){if(nm){r=arma(sk);tx=sg(r.a)+' · '+r.d;ne++;set('c_'+sk,nm+': attacco '+sg(r.a)+' · danni '+r.d)}else set('c_'+sk,'')}
+else tx=n(ef(sk,'c'))?sg(n(ef(sk,'c')))+' CA':'';
+set('t_'+sk,tx)}
+set('c_none',ne?'':'Nessuna arma equipaggiata: vai in Zaino, Equipaggiamento.');
+monete();hud();
+set('im',c?sg(mod(c)):'—');set('cd',c?8+bc+mod(c):'—');set('att',c?sg(bc+mod(c)):'—')}
+function save(){clearTimeout(sT);sT=setTimeout(flush,400)}
+function persist(){var o={},k;for(k in S)if(k!='rit'&&k!='tab')o[k]=S[k];localStorage.setItem(KEY,JSON.stringify(o));['rit','tab'].forEach(function(f){if(S[f]!==LI[KEY+f]){if(S[f])localStorage.setItem(KEY+'_'+f,S[f]);else localStorage.removeItem(KEY+'_'+f);LI[KEY+f]=S[f]}})}
+function loadImg(){['rit','tab'].forEach(function(f){var v=null;try{v=localStorage.getItem(KEY+'_'+f)}catch(e){}if(v)S[f]=v;LI[KEY+f]=v||undefined})}
+function flush(){clearTimeout(sT);sT=0;try{persist();canSave=true}catch(e){if(canSave)alert('Salvataggio non disponibile: spazio esaurito o navigazione privata, oppure usa Esporta.');canSave=false}}
+function edit(e){var ov=e.target.getAttribute('data-ov');if(ov){var z=e.target.value.replace(/\s/g,'');if(last!='ov'+ov){snap();last='ov'+ov}if(z===''||isNaN(parseInt(z,10)))delete S['ov_'+ov];else S['ov_'+ov]=parseInt(z,10);save();calc();return}var t=e.target,k=t.getAttribute('data-k'),c=t.getAttribute('data-coin');if(c){if(last!='den'){snap();last='den'}S.den=Math.round(Math.max(0,parseFloat(t.value)||0)*VAL[c]);save();monete();return}if(!k)return;if(k!=last){snap();last=k}S[k]=t.type=='checkbox'?t.checked:t.value;if(k=='nomeScheda'||k=='nome'){var op=$q('#pg option[value="'+slot+'"]');if(op)op.textContent=nomeSk(slot)}save();calc()}
+document.addEventListener('blur',function(){calc()},true);
+document.addEventListener('input',edit);document.addEventListener('change',edit);
+document.addEventListener('change',function(e){var t=e.target;if(t.id!='foto'||!t.files[0])return;var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var k=Math.min(1,500/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);S.rit=c.toDataURL('image/jpeg',0.8);save();draw()};i.src=r.result};r.readAsDataURL(t.files[0])});
+var soloC=false,ap={},hist=[],last='',modo=0,tm;
+var CO=['Accecato','Affascinato','Afferrato','Assordato','Avvelenato','Incapacitato','Invisibile','Paralizzato','Pietrificato','Privo di sensi','Prono','Spaventato','Stordito','Trattenuto'];
+function snap(){hist.push(JSON.stringify(S,function(k,v){return k=='rit'||k=='tab'?undefined:v}));if(hist.length>20)hist.shift()}
+function toast(x){var e=document.getElementById('toast');e.textContent=x;e.style.display='block';clearTimeout(tm);tm=setTimeout(function(){e.style.display='none'},5000)}
+function hurt(d){var t=Math.min(d,n('pfT'));S.pfT=n('pfT')-t;S.pf=Math.max(0,n('pf')-(d-t));if(d&&S.conc){if(!S.pf){S.conc='';toast('Concentrazione persa')}else toast('Concentrazione: TS Costituzione CD '+Math.min(30,Math.max(10,Math.floor(d/2))))}}
+function heal(d){if(d){if(!n('pf')){S.ok=0;S.ko=0}S.pf=n('pfMax')?Math.min(n('pfMax'),n('pf')+d):n('pf')+d}}
+function risorse(){var h='',c=Math.max(3,n('nRis')),i;for(i=0;i<c;i++)h+='<div class="row"><div class="r g3">'+inp('rn'+i,'Privilegio')+inp('rm'+i,'Usi massimi',1)+'<label>Ricarica<select data-k="rr'+i+'"><option value="L">Lungo</option><option value="B"'+(S['rr'+i]=='B'?' selected':'')+'>Breve</option></select></label></div><div class="r"><b style="min-width:110px" data-o="rim'+i+'"></b><button class="b" data-usa="'+i+'">Usa</button><button class="b" data-rec="'+i+'">Recupera 1</button></div></div>';return box('Usi dei privilegi',h+btn('piuR','Aggiungi'))}
+var base=pages.Combattimento;
+function arme(){return box('Armi equipaggiate','<div class="cw" data-o="c_w0"></div><div class="cw" data-o="c_w1"></div><div class="cw" data-o="c_w2"></div><div data-o="c_none"></div>')}
+pages.Combattimento=function(){var q='',i,c='';[-5,-1,1,5].forEach(function(x){q+='<button class="b" data-hp="'+x+'">'+sg(x)+'</button>'});for(i=0;i<CO.length;i++)c+='<button class="chip'+(S['co'+i]?' on':'')+'" data-co="'+i+'">'+CO[i]+'</button>';
+return box('Vita','<div id="bar"><i></i></div><div class="big" data-o="vita"></div><div class="r">'+q+'</div><div class="r g3">'+inp('pf','Attuali',1)+inp('pfMax','Massimi',1)+inp('pfT','Temporanei',1)+'</div><div class="r">'+inp('delta','Altra quantità',1)+btn('danno','Danni')+btn('cura','Cura')+'</div>')+box('Concentrazione',inp('conc','Incantesimo attivo')+btn('fine','Termina'),'h')+box('Condizioni',c+'<div class="r"><b>Indebolimento</b>'+pips('indeb',6)+'</div>','h')+arme()+risorse()+base()};
+var zb=pages.Zaino;
+pages.Zaino=function(){var h='',c=cnt('nObj',4),i,col='';for(i=0;i<c;i++)h+='<div class="line inv">'+inp('on'+i,'Oggetto')+inp('oq'+i,'Qtà',1)+inp('op'+i,'Peso (kg)')+xb('obj',i)+'</div>';
+return box('Inventario',h+'<p>Peso totale: <b data-o="peso"></b></p>'+btn('piuO','Aggiungi oggetto'))+zb()};
+pages.Note=function(){return box('Diario di sessione',area('diario','Appunti'))+box('Personaggi',area('png','Nomi e ruoli'),'t')+box('Luoghi',area('luoghi','Luoghi'),'t')+box('Missioni',area('missioni','Missioni'),'t')};
+pages.Opzioni=function(){var col='',sf='';['6366f1','dc2626','059669','d97706','0284c7','9333ea','db2777','0d9488','ea580c','2563eb','65a30d','64748b'].forEach(function(x){col+='<button class="dot" aria-label="Colore" data-col="#'+x+'" style="background:#'+x+'"></button>'});
+BG.forEach(function(b,i){sf+='<button class="chip" data-bg="'+i+'" style="background:'+b[1]+';color:'+(b[4]?'#161821':'#fff')+'">'+(bgi()==i?'✓ ':'')+b[0]+'</button>'});
+return box('Stile',"<button class=\"chip"+(S.stile?'':' on')+"\" data-a=\"stM\">Moderno</button><button class=\"chip"+(S.stile=='med'?' on':'')+"\" data-a=\"stF\">⚔ Medievale fantasy</button>")+box('Colore principale',col)+box('Colore sfondo',sf)+box('Dimensione testo',btn('zP','Piccolo')+btn('zA','Medio')+btn('zB','Grande')+btn('zC','Grandissimo'))+box('Salvataggio e trasferimento','<p>La scheda si salva da sola. Per fare un backup o passarla a un altro dispositivo: premi Esporta, copia il testo, incollalo qui sull’altro dispositivo e premi Importa.</p><textarea id="io"></textarea>'+btn('esporta','Esporta')+btn('importa','Importa'))+box('Nuovo personaggio','<p>Svuota tutta la scheda. Prima fai Esporta.</p>'+btn('nuovo','Azzera scheda'))};
+var sch=pages.Scheda,rino=false;
+function nomeSk(i){var d=i==slot?S:leggi(i);return d.nomeScheda||d.nome||'Personaggio '+(i+1)}
+pages.Scheda=function(){var o='',i;for(i=0;i<tot;i++)o+='<option value="'+i+'"'+(i==slot?' selected':'')+'>'+esc(nomeSk(i))+'</option>';return '<section><div class="line"><select id="pg" aria-label="Scegli personaggio">'+o+'<option value="new">＋ Nuovo personaggio</option></select><button class="b" data-a="rino">✎ Rinomina</button></div>'+(rino?inp('nomeScheda','Nome della scheda'):'')+'</section>'+sch()};
+document.addEventListener('change',function(e){var t=e.target;if(t.id!='pg')return;flush();var nuovo=t.value=='new',tema={bg:S.bg,col:S.col,chiaro:S.chiaro,zoom:S.zoom};slot=nuovo?tot++:+t.value;KEY=key(slot);S=nuovo?tema:leggi(slot);loadImg();hist=[];last='';ap={};try{localStorage.setItem('scheda55_cur',slot);localStorage.setItem('scheda55_n',tot)}catch(x){}save();draw()});
+document.addEventListener('visibilitychange',function(){if(document.hidden)flush()});window.addEventListener&&window.addEventListener('pagehide',flush);
+function foto(file,max,k){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var z=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*z;c.height=i.height*z;c.getContext('2d').drawImage(i,0,0,c.width,c.height);snap();S[k]=c.toDataURL('image/jpeg',0.75);save();draw()};i.src=r.result};r.readAsDataURL(file)}
+document.addEventListener('change',function(e){var t=e.target;if(t.id=='tab'&&t.files[0])foto(t.files[0],1400,'tab')});
+var nt=pages.Note;
+pages.Note=function(){return box('Tabellone del combattimento',(S.tab?'<button class="tb" data-a="ingr" aria-label="Ingrandisci foto"><img alt="Foto del tabellone" src="'+esc(S.tab)+'"></button>':'')+'<label>'+(S.tab?'Sostituisci foto':'Scatta o scegli una foto')+'<input type="file" accept="image/*" id="tab"></label>'+area('tabN','Dove eravamo (round, turno, PF dei nemici)')+(S.tab?btn('viaTab','Rimuovi foto'):''))+nt()};
+var VAL={mr:1,ma:10,me:50,mo:100,mp:1000};
+function rame(){if(S.den!==undefined)return S.den;var t=0,c;for(c in VAL)t+=n(c)*VAL[c];return t}
+function coin(c,l){return '<label>'+l+'<input type="number" step="any" min="0" data-coin="'+c+'"></label>'}
+function monete(){var c,e,t=rame();for(c in VAL){e=$q('[data-coin="'+c+'"]');if(e&&e!==document.activeElement)e.value=t?Math.round(t/VAL[c]*1000)/1000:''}}
+var zz=pages.Zaino;
+pages.Zaino=function(){var h='',c=cnt('nCons',3),i;for(i=0;i<c;i++)h+='<div class="r row">'+inp('pn'+i,'Pozione o munizione')+'<button class="dot" data-cons="'+i+'" data-d="-1">−</button><b class="v" style="text-align:center">'+n('pq'+i)+'</b><button class="dot" data-cons="'+i+'" data-d="1">+</button>'+xb('cons',i)+'</div>';return box('Pozioni e munizioni',h+btn('piuC','Aggiungi riga'))+zz()};
+function xb(t,i){return '<button class="x" aria-label="Elimina riga" data-del="'+t+':'+i+'">✕</button>'}
+var RIGHE={inc:['nInc',8,'il in it ig io ic ir im'],cons:['nCons',3,'pn pq'],obj:['nObj',4,'on oq op']};
+function togli(t,i){var r=RIGHE[t],c=cnt(r[0],r[1]),p=r[2].split(' '),j,k;for(j=i;j<c;j++){for(k=0;k<p.length;k++){if(j+1<c&&S[p[k]+(j+1)]!==undefined)S[p[k]+j]=S[p[k]+(j+1)];else delete S[p[k]+j]}if(t=='inc')ap[j]=ap[j+1]}S[r[0]]=c-1}
+var BG=[['Notte','#0f1117','#191c25','#2b3040',0],['Nero','#000000','#111111','#262626',0],['Blu','#0a1630','#122347','#203761',0],['Bosco','#0c1d16','#142e23','#234636',0],['Vinaccia','#210d13','#34151f','#4f2531',0],['Viola','#160f29','#241a40','#382a5e',0],['Grafite','#25272b','#33363c','#484c55',0],['Chiaro','#eef0f5','#ffffff','#e6e8f0',1],['Pergamena','#eadcb9','#f7eed6','#e5d4a8',1],['Cielo','#dbeafb','#f4f9ff','#d3e4f8',1],['Menta','#d9f0e3','#f3fbf6','#cdeadb',1],['Rosa','#f9e0e8','#fff5f8','#f5d3df',1],['Taverna','#1c130d','#2a1d14','#3d2b1d',0]];
+function MED(L,C){var g=L?'#8a6a1f':'#c9a24a',t=L?'#4a1d12':'#e3c26d';return 'body,input,textarea,select,button{font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}h2{font-variant:small-caps;letter-spacing:1.5px;text-align:center;color:'+t+'!important;border-bottom:1px solid '+g+';padding-bottom:6px}h2:before{content:"✦ "}h2:after{content:" ✦"}.box{border:2px solid '+g+';border-radius:6px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.0),inset 0 0 0 4px '+g+'55,0 3px 10px rgba(0,0,0,.35);background-image:linear-gradient(rgba(255,255,255,.05),rgba(0,0,0,.09))}nav{border-top:3px double '+g+';background-image:linear-gradient(rgba(255,255,255,.06),rgba(0,0,0,.14))}.b,.chip.on,nav button.on{border:1px solid '+g+';border-radius:4px;text-shadow:0 1px 1px rgba(0,0,0,.5);background-image:linear-gradient(rgba(255,255,255,.18),rgba(0,0,0,.2))}.dot{border-color:'+g+'}.mod{border:3px double '+g+'}input,textarea,select{border-radius:4px;border-color:'+g+'88}.row{border-color:'+g+'55}.big,.v,.mod{font-family:Palatino,Georgia,serif}.sl{border-radius:6px}'}
+function bgi(){return S.bg!==undefined&&BG[S.bg]?+S.bg:S.chiaro?7:0}
+var FORME={4:'<polygon points="50,6 95,88 5,88"/><path d="M50 6V88"/>',6:'<rect x="12" y="12" width="76" height="76" rx="9"/>',8:'<polygon points="50,3 93,50 50,97 7,50"/><path d="M7 50H93"/>',10:'<polygon points="50,3 95,40 50,97 5,40"/><path d="M5 40L50 64L95 40M50 64V97"/>',12:'<polygon points="50,4 96,38 79,93 21,93 4,38"/>',20:'<polygon points="50,3 92,27 92,73 50,97 8,73 8,27"/><path d="M50 14L83 70H17Z"/>'};
+var dado=20,esito='?',giro;
+function forma(f,cls){return '<svg class="'+cls+'" viewBox="0 0 100 100">'+FORME[f]+'</svg>'}
+function palco(an){return '<div class="palco">'+forma(dado,an?'gira':'')+'<b id="dres">'+esito+'</b></div><p>d'+dado+'</p>'}
+function tira(f){var c=0,fine=1+Math.floor(Math.random()*f),e=document.getElementById('dpalco');clearInterval(giro);dado=f;esito='…';e.innerHTML=palco(true);giro=setInterval(function(){var r=document.getElementById('dres');if(++c<12&&r){r.textContent=1+Math.floor(Math.random()*f);return}clearInterval(giro);esito=fine;if(r)r.textContent=fine},75)}
+pages.Dadi=function(){var h='';[4,6,8,10,12,20].forEach(function(f){h+='<button class="dado" data-dado="'+f+'">'+forma(f,'')+'<span>d'+f+'</span></button>'});return box('Tira un dado','<div id="dpalco">'+palco(false)+'</div><div class="dadi">'+h+'</div>')};
+var op=pages.Opzioni;delete pages.Opzioni;pages.Opzioni=op;
+var SL=[['arm','Armatura','🎽'],['scu','Scudo','🛡'],['w0','Mano principale','🗡'],['w1','Mano secondaria','🔪'],['w2','A distanza','🏹'],['tes','Testa','🎩'],['col','Collo','📿'],['man','Mantello','👘'],['gua','Guanti','✋'],['sti','Stivali','👢'],['an1','Anello 1','💍'],['an2','Anello 2','💍']];
+var PRE=[['Imbottita','L',11],['Cuoio','L',11],['Cuoio borchiato','L',12],['Pelle','M',12],['Camicia di maglia','M',13],['Scaglie','M',14],['Corazza','M',14],['Mezza armatura','M',15],['Cotta ad anelli','P',14],['Cotta di maglia','P',16],['Strisce','P',17],['Armatura di piastre','P',18]];
+var WP=[['Pugnale','1d4','perforante','fin'],['Bastone ferrato','1d6','contundente','for'],['Mazza','1d6','contundente','for'],['Ascia','1d6','tagliente','for'],['Spada corta','1d6','perforante','fin'],['Stocco','1d8','perforante','fin'],['Spada lunga','1d8','tagliente','for'],['Spadone','2d6','tagliente','for'],['Arco corto','1d6','perforante','des'],['Arco lungo','1d8','perforante','des'],['Balestra leggera','1d8','perforante','des']];
+var slotSel='arm',zsub='eq',BCN=2,NOSG=['pp','cd','ca'];
+function ef(k,f){return 'eq_'+k+'_'+f}
+function sel(k,l,o){var h='<label>'+l+'<select data-k="'+k+'">',i;for(i=0;i<o.length;i++)h+='<option value="'+o[i][0]+'"'+(S[k]==o[i][0]?' selected':'')+'>'+o[i][1]+'</option>';return h+'</select></label>'}
+function chkd(k,l){return '<span class="r" style="margin-right:8px"><input type="checkbox" data-k="'+k+'"'+(S[k]!==false?' checked':'')+'>'+l+'</span>'}
+function caTot(){var d=mod('des'),t=S.eq_arm_t,b=n('eq_arm_b'),c,i;c=t=='L'?b+d:t=='M'?b+Math.min(d,2):t=='P'?b:10+d;c+=n('eq_arm_m');if(S.eq_scu_n)c+=2+n('eq_scu_m');for(i=5;i<SL.length;i++)c+=n(ef(SL[i][0],'c'));return c+n('caExtra')}
+function arma(k){var a=S[ef(k,'a')]||'for',md=a=='fin'?Math.max(mod('for'),mod('des')):mod(a),mg=n(ef(k,'m')),b=md+mg,d=String(v(ef(k,'d'))).replace(/\s/g,''),t=v(ef(k,'t'));return {a:md+(S[ef(k,'p')]!==false?BCN:0)+mg,d:(d?d+(b?(b>0?'+':'')+b:''):(b?sg(b):'—'))+(t?' '+t:'')}}
+function eqEd(){var k=slotSel,lab='',i,o,h;for(i=0;i<SL.length;i++)if(SL[i][0]==k)lab=SL[i][1];h='<h2>'+lab+'</h2>';
+if(k=='arm'){o='<option value="">Armatura comune…</option>';for(i=0;i<PRE.length;i++)o+='<option value="'+i+'">'+PRE[i][0]+' ('+PRE[i][2]+')</option>';h+='<label>Scelta rapida<select data-preset="1">'+o+'</select></label>'+inp(ef(k,'n'),'Nome')+'<div class="r g3">'+sel(ef(k,'t'),'Tipo',[['','Nessuna'],['L','Leggera'],['M','Media'],['P','Pesante']])+inp(ef(k,'b'),'CA base',1)+inp(ef(k,'m'),'Bonus magico',1)+'</div>'}
+else if(k=='scu')h+=inp(ef(k,'n'),'Nome (scudo equipaggiato = +2 CA)')+inp(ef(k,'m'),'Bonus magico',1);
+else if(k.charAt(0)=='w'){o='<option value="">Arma comune…</option>';for(i=0;i<WP.length;i++)o+='<option value="'+i+'">'+WP[i][0]+' ('+WP[i][1]+')</option>';h+='<label>Scelta rapida<select data-wpre="1">'+o+'</select></label>'+inp(ef(k,'n'),'Nome')+'<div class="r g3">'+inp(ef(k,'d'),'Dado danno')+inp(ef(k,'t'),'Tipo danno')+inp(ef(k,'m'),'Bonus magico',1)+'</div>'+sel(ef(k,'a'),'Caratteristica',[['for','Forza'],['des','Destrezza'],['fin','Finezza (migliore tra For e Des)'],['int','Intelligenza'],['sag','Saggezza'],['car','Carisma']])+chkd(ef(k,'p'),'Competente')+inp(ef(k,'o'),'Note')}
+else h+=inp(ef(k,'n'),'Nome')+inp(ef(k,'c'),'Bonus alla CA',1)+inp(ef(k,'o'),'Effetto / note');
+return h+btn('svuota','Svuota slot')}
+function equip(){var g='',i;for(i=0;i<SL.length;i++)g+='<button class="slot'+(slotSel==SL[i][0]?' sel':'')+'" data-slot="'+SL[i][0]+'"><div class="sl"><i>'+SL[i][2]+'</i><span data-o="n_'+SL[i][0]+'"></span><em data-o="t_'+SL[i][0]+'"></em></div></button>';
+return box('Classe Armatura','<div class="big" data-o="ca2"></div>'+inp('caExtra','Altri bonus alla CA',1))+box('Slot','<div class="slots">'+g+'</div>')+box('Slot selezionato',eqEd())}
+var z2=pages.Zaino;pages.Zaino=function(){return '<section><div class="r"><button class="chip'+(zsub=='eq'?' on':'')+'" data-a="zEq">⚔ Equipaggiamento</button><button class="chip'+(zsub=='inv'?' on':'')+'" data-a="zInv">🎒 Inventario</button></div></section>'+(zsub=='eq'?equip():z2())};
+document.addEventListener('change',function(e){var t=e.target,p=t.getAttribute&&t.getAttribute('data-preset'),w=t.getAttribute&&t.getAttribute('data-wpre'),x;if(p&&t.value!==''){snap();x=PRE[+t.value];S.eq_arm_n=x[0];S.eq_arm_t=x[1];S.eq_arm_b=x[2];save();draw()}if(w&&t.value!==''){snap();x=WP[+t.value];S[ef(slotSel,'n')]=x[0];S[ef(slotSel,'d')]=x[1];S[ef(slotSel,'t')]=x[2];S[ef(slotSel,'a')]=x[3];save();draw()}});
+
+var cop={},cHide=false,lastCss;
+var FT=[[1,"Padronanza d'armi","Puoi usare la proprietà di padronanza di 3 tipi di arma (semplici o da guerra) a tua scelta; dopo ogni riposo lungo ne puoi cambiare una. Il numero sale con il livello (vedi tabella)."],
+[1,"Recuperare energie","Azione bonus: recuperi 1d10 + livello da guerriero PF. Hai 2 usi: 1 si recupera con un riposo breve, tutti con uno lungo. Gli usi aumentano con il livello."],
+[1,"Stile di combattimento","Scegli un talento Stile di combattimento (consigliato Difesa). A ogni livello da guerriero puoi cambiarlo."],
+[2,"Azione impetuosa","Nel tuo turno fai una azione in più (non quella di Magia). Si recupera con riposo breve o lungo; dal 17° due usi, ma uno solo per turno."],
+[2,"Mente tattica","Se fallisci una prova di caratteristica puoi spendere un uso di Recuperare energie e aggiungere 1d10 al risultato. Se fallisce lo stesso, l'uso non è speso."],
+[3,"Sottoclasse del guerriero","Scegli Campione, Cavaliere Mistico, Guerriero Psionico o Maestro di Battaglia (vedi sotto)."],
+[4,"Aumento dei punteggi di caratteristica","Aumenti i punteggi o prendi un talento. Si ripete ai livelli 6, 8, 12, 14 e 16."],
+[5,"Attacco extra","Con l'azione di Attacco colpisci due volte."],
+[5,"Spostamento tattico","Quando usi Recuperare energie come azione bonus, ti muovi fino a metà velocità senza provocare attacchi di opportunità."],
+[9,"Indomabile","Puoi ripetere un tiro salvezza fallito con bonus pari al tuo livello da guerriero (devi usare il nuovo risultato). Si recupera con il riposo lungo; 2 usi dal 13°, 3 dal 17°."],
+[9,"Signore delle tattiche","Quando attacchi con un'arma di cui usi la padronanza, puoi sostituirla con spinta, prosciugamento o rallentamento."],
+[11,"Due attacchi extra","Con l'azione di Attacco colpisci tre volte."],
+[13,"Attacchi studiati","Se manchi una creatura, hai vantaggio al tuo prossimo tiro per colpire contro di essa, fino alla fine del tuo turno successivo."],
+[19,"Dono epico","Ottieni un Dono epico o un altro talento di cui hai i prerequisiti (consigliato Dono delle abilità di combattimento)."],
+[20,"Tre attacchi extra","Con l'azione di Attacco colpisci quattro volte."]];
+var TB=[[2,2,3,"Padronanza, energie, stile"],[2,2,3,"Impetuosa, mente tattica"],[2,2,3,"Sottoclasse"],[2,3,4,"Aumento punteggi"],[3,3,4,"Attacco extra, spost. tattico"],[3,3,4,"Aumento punteggi"],[3,3,4,"Sottoclasse"],[3,3,4,"Aumento punteggi"],[4,3,4,"Indomabile, signore tattiche"],[4,4,5,"Sottoclasse"],[4,4,5,"Due attacchi extra"],[4,4,5,"Aumento punteggi"],[5,4,5,"Att. studiati, indomabile x2"],[5,4,5,"Aumento punteggi"],[5,4,5,"Sottoclasse"],[5,4,6,"Aumento punteggi"],[6,4,6,"Impetuosa x2, indomabile x3"],[6,4,6,"Sottoclasse"],[6,4,6,"Dono epico"],[6,4,6,"Tre attacchi extra"]];
+var SCL={"Campione":["Eccellenza fisica: colpi critici più frequenti e grande resistenza.",[[3,"Atleta straordinario","Vantaggio a iniziativa e prove di Forza (Atletica). Dopo un colpo critico ti muovi fino a metà velocità senza attacchi di opportunità."],[3,"Critico migliorato","Con armi e colpi senz'armi il critico scatta con 19 o 20 al d20."],[7,"Stile di combattimento aggiuntivo","Scegli un secondo talento Stile di combattimento."],[10,"Guerriero eroico","In combattimento, all'inizio del turno ti dai Ispirazione eroica se non ce l'hai."],[15,"Critico superiore","Il critico scatta con 18-20."],[18,"Sopravvissuto","Incoraggiamento eroico: a inizio turno, se sei sanguinante e hai almeno 1 PF, recuperi 5 + mod. Costituzione PF. Sfuggire alla morte: vantaggio ai TS contro morte e 18-20 vale come 20."]]],
+"Cavaliere Mistico":["Combatte con l'arma e lancia incantesimi da mago (Intelligenza).",[[3,"Arma vincolata","Rituale di 1 ora (durante un riposo breve) per legarti a un'arma: non puoi essere disarmato (se non incapacitato) e la evochi in mano con azione bonus. Massimo 2 armi legate, una evocata alla volta."],[3,"Incantesimi","2 trucchetti dalla lista da mago (consigliati raggio di gelo e stretta folgorante), un terzo al 10°; incantesimi preparati da mago come da tabella (consigliati mani brucianti, salto, scudo). Slot recuperati con riposo lungo; con un riposo lungo cambi un incantesimo. Puoi usare un focus arcano."],[7,"Magia da guerra","Con l'azione di Attacco puoi sostituire un attacco con un trucchetto da mago che richieda 1 azione."],[10,"Colpo mistico","Dopo aver colpito con un'arma, la creatura ha svantaggio al prossimo TS contro un tuo incantesimo, fino alla fine del tuo turno successivo."],[15,"Carica arcana","Quando usi Azione impetuosa ti teletrasporti fino a 9 m in uno spazio libero visibile (prima o dopo l'azione extra)."],[18,"Magia da guerra migliorata","Con l'azione di Attacco puoi sostituire due attacchi con un incantesimo da mago di 1° o 2° livello (tempo di lancio: 1 azione)."]]],
+"Guerriero Psionico":["Potenzia le armi e il corpo con l'energia psionica (Intelligenza).",[[3,"Potere psionico","Hai dadi di Energia Psionica (vedi tabella): 1 dado si recupera con riposo breve, tutti con riposo lungo. Campo protettivo (reazione): spendi un dado e riduci i danni subiti da te o da un alleato entro 9 m di dado + mod. Int (minimo 1). Colpo psionico (1 volta per turno, dopo aver colpito con un'arma entro 9 m): spendi un dado per danni da forza pari a dado + mod. Int. Movimento telecinetico (azione di Magia): sposti di 9 m un oggetto non indossato di taglia Grande o minore, o una creatura consenziente; 1 uso per riposo, oppure spendi un dado."],[7,"Adepto telecinetico","Balzo psionico: azione bonus, velocità di volo doppia della base fino a fine turno (1 uso per riposo o spendi un dado). Spinta telecinetica: dopo Colpo psionico, TS Forza (CD 8 + Int + competenza) o il bersaglio cade prono o è spostato fino a 3 m."],[10,"Scudo mentale","Resistenza ai danni psichici. Se inizi il turno affascinato o spaventato, spendi un dado per far terminare questi effetti."],[15,"Baluardo della forza","Azione bonus: creature entro 9 m (pari al tuo mod. Int, minimo 1, te incluso) ottengono mezza copertura per 1 minuto. 1 uso per riposo lungo o spendi un dado."],[18,"Maestro della telecinesi","Telecinesi sempre preparato e lanciabile senza slot né componenti (Intelligenza). Finché ti concentri, puoi attaccare con un'arma come azione bonus. 1 uso per riposo lungo o spendi un dado."]]],
+"Maestro di Battaglia":["Studia manovre di combattimento alimentate da dadi di superiorità.",[[3,"Studioso di guerra","Competenza in un tipo di strumenti da artigiano e in un'abilità tra quelle del guerriero."],[3,"Superiorità in combattimento","Impari 3 manovre (2 in più ai livelli 7, 10 e 15; puoi cambiarne una a ogni scelta). Una manovra per attacco. Hai 4 dadi di superiorità (d8), 5 al 7° e 6 al 15°, recuperati con riposo breve o lungo. CD dei TS = 8 + mod. Forza o Destrezza + competenza."],[7,"Conosci il tuo nemico","Azione bonus: scopri immunità, resistenze e vulnerabilità di una creatura entro 9 m. 1 volta per riposo lungo, o recuperi l'uso spendendo un dado di superiorità."],[10,"Superiorità migliorata","I dadi di superiorità diventano d10."],[15,"Implacabile","Una volta per turno, usando una manovra puoi tirare 1d8 invece di spendere un dado di superiorità."],[18,"Superiorità suprema","I dadi di superiorità diventano d12."]]]};
+var MV=[["Attacco adescante","Dado ai danni. Il bersaglio fa TS Saggezza o ha svantaggio contro chi non sei tu, fino a fine del tuo turno successivo."],["Attacco con affondo","Azione bonus: Scatto. Se prima di colpire in mischia ti sei mosso di 1,5 m in linea retta, dado ai danni."],["Attacco con finta","Azione bonus: vantaggio al prossimo attacco contro una creatura entro 1,5 m; se colpisce, dado ai danni."],["Attacco con manovra","Dopo un colpo, dado ai danni; un alleato può usare la reazione per muoversi fino a metà velocità senza attacchi di opportunità dal bersaglio."],["Attacco con spazzata","Dopo un colpo in mischia, un'altra creatura entro 1,5 m dal bersaglio (e alla tua portata) subisce danni pari al dado, se il tiro la colpirebbe."],["Attacco con spinta","Dopo un colpo, dado ai danni; se Grande o minore, TS Forza o viene spinto fino a 4,5 m."],["Attacco disarmante","Dopo un colpo, dado ai danni; TS Forza o lascia cadere un oggetto a tua scelta."],["Attacco minaccioso","Dopo un colpo, dado ai danni; TS Saggezza o spaventato fino a fine del tuo turno successivo."],["Attacco preciso","Se manchi, tira il dado e aggiungilo al tiro per colpire."],["Attacco sbilanciante","Dopo un colpo, dado ai danni; se Grande o minore, TS Forza o cade prono."],["Colpo del comandante","Rinunci a un tuo attacco: un alleato usa la reazione per attaccare e aggiunge il dado ai danni."],["Colpo distraente","Dopo un colpo, dado ai danni; il prossimo attacco di un altro contro il bersaglio ha vantaggio se avviene prima del tuo turno successivo."],["Imboscata","Aggiungi il dado a una prova di Furtività o al tiro di iniziativa."],["Incoraggiamento","Azione bonus: un alleato entro 9 m ottiene PF temporanei pari al dado + metà del tuo livello da guerriero."],["Parata","Reazione a danni da attacco in mischia: riduci i danni di dado + mod. Forza o Destrezza."],["Presenza imponente","Aggiungi il dado a una prova di Intimidire, Intrattenere o Persuasione."],["Replica","Reazione quando una creatura ti manca in mischia: la attacchi; se colpisci, dado ai danni."],["Scambio","Nel tuo turno scambi posizione con una creatura consenziente entro 1,5 m (senza attacchi di opportunità). Tira il dado: tu o l'altra ottenete quel bonus alla CA fino al tuo turno successivo."],["Scarto elusivo","Azione bonus: Disimpegno, e aggiungi il dado alla CA fino al tuo turno successivo."],["Valutazione tattica","Aggiungi il dado a una prova di Storia, Indagare o Intuizione."]];
+var KM=[[3,3,2,0,0],[4,4,3,0,0],[5,4,3,0,0],[6,4,3,0,0],[7,5,4,2,0],[8,6,4,2,0],[9,6,4,2,0],[10,7,4,3,0],[11,8,4,3,0],[12,8,4,3,0],[13,9,4,3,2],[14,10,4,3,2],[15,10,4,3,2],[16,11,4,3,3],[17,11,4,3,3],[18,11,4,3,3],[19,12,4,3,3],[20,13,4,3,3]];
+var PS=[[3,"d6",4],[5,"d8",6],[9,"d8",8],[11,"d10",8],[13,"d10",10],[17,"d12",12]];
+function cf(id,lv,nome,t,L){return '<div class="cf'+(lv>L?' fut':'')+'"><button class="sp" data-cl="'+id+'"><span class="ar">'+(cop[id]?'▾':'▸')+'</span> '+(lv?'Liv. '+lv+' · ':'')+nome+'</button><div class="cd" style="display:'+(cop[id]?'block':'none')+'">'+t+'</div></div>'}
+function tab(h,r){return '<div style="overflow-x:auto"><table class="tb2"><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>'+r.join('')+'</table></div>'}
+pages.Classe=function(){var L=Math.min(20,Math.max(1,n('livello'))),t=TB[L-1],i,h,r,sc=S.sottoclasse,d=SCL[sc];
+h=box('Guerriero','<p class="cd" style="display:block;padding:0 0 6px">Riassunti scritti con parole mie: per il testo completo vale il manuale.</p><div class="r"><b>Livello da guerriero</b><button class="dot" data-a="lvM">−</button><b class="big" style="width:44px">'+L+'</b><button class="dot" data-a="lvP">+</button></div>'+
+'<div class="r g3"><label>Competenza<div class="big">+'+t[0]+'</div></label><label>Recuperare energie<div class="big">'+t[1]+'</div></label><label>Padronanza d\'armi<div class="big">'+t[2]+'</div></label></div><div class="r g3"><label>Attacchi<div class="big">'+(L>=20?4:L>=11?3:L>=5?2:1)+'</div></label><label>Azione impetuosa<div class="big">'+(L>=17?2:L>=2?1:0)+'</div></label><label>Indomabile<div class="big">'+(L>=17?3:L>=13?2:L>=9?1:0)+'</div></label></div>');
+r=[['Caratteristiche primarie','Forza o Destrezza'],['Dado Vita','d10 per livello da guerriero'],['Tiri salvezza','Forza e Costituzione'],['Abilità','Due tra Acrobazia, Addestrare animali, Atletica, Intimidire, Intuizione, Percezione, Persuasione, Sopravvivenza, Storia'],['Armi','Semplici e da guerra'],['Armature','Leggere, medie, pesanti e scudi'],['Equipaggiamento iniziale','A) cotta di maglia, spadone, mazzafrusto, 8 giavellotti, dotazione da avventuriero, 4 mo. B) cuoio borchiato, scimitarra, spada corta, arco lungo, 20 frecce, faretra, dotazione da avventuriero, 11 mo. C) 155 mo']];
+h+=box('Tratti del guerriero',r.map(function(x){return '<div class="row"><b>'+x[0]+'</b><br>'+x[1]+'</div>'}).join(''));
+r='';for(i=0;i<FT.length;i++)if(!(cHide&&FT[i][0]>L))r+=cf('f'+i,FT[i][0],FT[i][1],FT[i][2],L);
+h+=box('Privilegi di classe',btn('cFut',cHide?'Mostra anche i futuri':'Nascondi i futuri')+r);
+r=TB.map(function(x,j){return '<tr'+(j+1==L?' class="cur"':'')+'><td>'+(j+1)+'</td><td>+'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td><td>'+x[3]+'</td></tr>'});
+h+=box('Tabella del guerriero',tab(['Liv.','Comp.','Energie','Padr.','Privilegi'],r));
+h+=box('Sottoclasse',sel('sottoclasse','Scelta',[['','Nessuna'],['Campione','Campione'],['Cavaliere Mistico','Cavaliere Mistico'],['Guerriero Psionico','Guerriero Psionico'],['Maestro di Battaglia','Maestro di Battaglia']])+(d?'<p>'+d[0]+'</p>'+d[1].map(function(x,j){return cf('s'+j,x[0],x[1],x[2],L)}).join(''):'<p>Scegli una sottoclasse dal menu per vedere i suoi privilegi.</p>'));
+if(sc=='Cavaliere Mistico')h+=box('Incantesimi del Cavaliere Mistico',tab(['Liv.','Prep.','1°','2°','3°','4°'],KM.map(function(x){return '<tr'+(x[0]==L?' class="cur"':'')+'>'+x.map(function(y,j){return '<td>'+(j>1&&!y?'—':y)+'</td>'}).join('')+'</tr>'})));
+if(sc=='Guerriero Psionico')h+=box('Dadi di energia psionica',tab(['Dal livello','Dado','Quantità'],PS.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>'})));
+if(sc=='Maestro di Battaglia')h+=box('Opzioni di manovra',MV.map(function(x,j){return cf('m'+j,0,x[0],x[1],L)}).join(''));
+return h};
+var ord=['Scheda','Combattimento','Magia','Classe','Zaino','Note','Dadi','Opzioni'],np={};ord.forEach(function(k){np[k]=pages[k]});pages=np;
+
+var LFT=[[1,"Attacco furtivo","Una volta per turno infliggi 1d6 danni extra (dello stesso tipo dell'arma) a una creatura che colpisci con un'arma accurata o a distanza, se hai vantaggio al tiro, oppure se un alleato non incapacitato è entro 1,5 m dal bersaglio e tu non hai svantaggio. I dadi crescono con il livello (vedi tabella)."],
+[1,"Gergo ladresco","Conosci il Gergo ladresco e un'altra lingua a tua scelta."],
+[1,"Maestria","Ottieni maestria in due abilità in cui hai competenza (consigliate Rapidità di mano e Furtività). Al 6° livello ne scegli altre due."],
+[1,"Padronanza d'armi","Usi le proprietà di padronanza di due tipi di arma in cui hai competenza (per esempio pugnali e archi corti). Dopo un riposo lungo puoi cambiare tipo."],
+[2,"Azione scaltra","Come azione bonus puoi fare Scatto, Disimpegno o Nascondersi."],
+[3,"Mira ferma","Azione bonus: vantaggio al prossimo tiro per colpire del turno. Solo se non ti sei mosso; poi la tua velocità è 0 fino a fine turno."],
+[3,"Sottoclasse del ladro","Scegli Assassino, Furfante, Lama Spirituale o Mistificatore Arcano (vedi sotto)."],
+[4,"Aumento dei punteggi di caratteristica","Aumenti i punteggi o prendi un talento. Si ripete ai livelli 8, 10, 12 e 16."],
+[5,"Colpo astuto","Quando infliggi Attacco furtivo puoi pagare dadi di danno furtivo (tolti prima del tiro) per un effetto. Inciampo (1d6): se Grande o minore, TS Destrezza o cade prono. Ritirata (1d6): ti muovi fino a metà velocità senza attacchi di opportunità. Veleno (1d6): TS Costituzione o avvelenato per 1 minuto (ripete il TS a fine turno; serve il kit da avvelenatore). CD = 8 + mod. Destrezza + competenza."],
+[5,"Schivata prodigiosa","Reazione: dimezzi i danni di un attacco di un nemico che vedi (per difetto)."],
+[6,"Maestria","Maestria in altre due abilità in cui hai competenza."],
+[7,"Dote affidabile","Nelle prove con abilità o strumenti in cui sei competente, un d20 da 9 in giù vale 10."],
+[7,"Elusione","Nei TS Destrezza per dimezzare i danni: se riesci non subisci danni, se fallisci ne subisci la metà. Non vale se sei incapacitato."],
+[11,"Colpo astuto migliorato","Puoi usare fino a due effetti di Colpo astuto per Attacco furtivo, pagando entrambi i costi."],
+[14,"Colpi infidi","Nuovi effetti di Colpo astuto. Atterramento (6d6): TS Costituzione o privo di sensi per 1 minuto o finché subisce danni (ripete il TS a fine turno). Confusione (2d6): TS Costituzione o, al turno successivo, solo una tra muoversi, azione o azione bonus. Rabbuio (3d6): TS Destrezza o accecato fino a fine del suo turno successivo."],
+[15,"Mente sfuggente","Competenza nei tiri salvezza su Saggezza e Carisma."],
+[18,"Inafferrabile","Nessun tiro per colpire contro di te ha vantaggio, a meno che tu non sia incapacitato."],
+[19,"Dono epico","Ottieni un Dono epico o un altro talento di cui hai i prerequisiti (consigliato Dono dello spirito notturno)."],
+[20,"Colpo di fortuna","Se fallisci una prova con il d20 puoi trasformare il risultato in 20. Si recupera con riposo breve o lungo."]];
+var LTB=["Attacco furtivo, gergo, maestria, padronanza","Azione scaltra","Mira ferma, sottoclasse","Aumento punteggi","Colpo astuto, schivata prodigiosa","Maestria","Dote affidabile, elusione","Aumento punteggi","Sottoclasse","Aumento punteggi","Colpo astuto migliorato","Aumento punteggi","Sottoclasse","Colpi infidi","Mente sfuggente","Aumento punteggi","Sottoclasse","Inafferrabile","Dono epico","Colpo di fortuna"];
+var LSC={"Assassino":["Furtività, veleno e camuffamenti per eliminare i bersagli con la massima efficienza.",[[3,"Arnesi dell'assassino","Ottieni un kit per il camuffamento e le sostanze da avvelenatore, con competenza nel loro uso."],[3,"Assassinare","Colpi a sorpresa: nel primo turno di ogni combattimento hai vantaggio ai tiri per colpire contro le creature che non hanno ancora agito; se il tuo Attacco furtivo colpisce, il bersaglio subisce danni extra pari al tuo livello da ladro (stesso tipo dell'arma). Iniziativa: vantaggio ai tiri di iniziativa."],[9,"Maestro infiltrato","Imitazione sopraffina: dopo almeno 1 ora a studiare la voce o la scrittura di qualcuno, puoi imitarlo alla perfezione. Mira in movimento: usando Mira ferma la velocità non scende a 0."],[13,"Avvelenare armi","Con l'opzione Veleno di Colpo astuto, il bersaglio che fallisce il TS subisce 2d6 danni da veleno extra, che ignorano la resistenza."],[17,"Colpo di morte","Se il tuo Attacco furtivo colpisce nel primo round di un combattimento, il bersaglio fa un TS Costituzione (CD 8 + mod. Destrezza + competenza) o subisce danni doppi."]]],
+"Furfante":["L'avventuriero per eccellenza: agilità, scasso e uso di oggetti magici.",[[3,"Lavoro al secondo piano","Saltatore: calcoli i salti con il mod. Destrezza invece di Forza. Scalatore: hai velocità di scalata pari alla tua velocità."],[3,"Mani veloci","Azione bonus a scelta: Rapidità di mano (prova di Destrezza per scassinare, disattivare una trappola con gli arnesi o borseggiare) oppure Usare un oggetto (azione di Utilizzo o Magia per un oggetto magico che richiede un'azione)."],[9,"Furtività suprema","Nuova opzione di Colpo astuto: Attacco nascosto (1d6). Se sei invisibile per l'azione Nascondersi, l'attacco non interrompe la condizione se finisci il turno dietro tre quarti di copertura o copertura totale."],[13,"Usare oggetto magico","Cariche: usando una proprietà che consuma cariche, tira 1d6; con 6 non le consumi. Pergamene: usi qualsiasi pergamena magica con Intelligenza; trucchetti e 1° livello riescono senza prova, quelli superiori richiedono una prova di Intelligenza (Arcano) con CD 10 + livello dell'incantesimo, altrimenti la pergamena si disintegra. Sintonia: fino a quattro oggetti magici."],[17,"Riflessi da furfante","Nel primo round di ogni combattimento fai due turni: uno alla tua iniziativa e uno alla tua iniziativa meno 10."]]],
+"Lama Spirituale":["Colpisce con lame di energia psichica e poteri psionici.",[[3,"Lame psichiche","Con l'azione di Attacco o un attacco di opportunità evochi una lama nella mano libera e attacchi: arma semplice da mischia, 1d6 danni psichici + mod. della caratteristica usata, accurata, lancio (18/36 m), padronanza vessazione (non conta nel limite di Padronanza d'armi). La lama svanisce dopo l'attacco. Dopo aver attaccato con la lama nel turno, azione bonus per un secondo attacco con un'altra lama (mano libera), con 1d4."],[3,"Potere psionico","Hai dadi di Energia Psionica (vedi tabella): 1 dado si recupera con riposo breve, tutti con riposo lungo. Abilità psicorinforzata: se fallisci una prova con abilità o strumento in cui sei competente, tira un dado e aggiungilo; il dado è speso se la prova riesce. Sussurri psichici: azione di Magia, telepatia con creature che vedi (fino al bonus di competenza) per un numero di ore pari al dado tirato, entro 1,5 km; il primo uso dopo un riposo lungo non spende il dado."],[9,"Lame dell'anima","Colpi guidati: se manchi con una lama psichica, tira un dado e aggiungilo; se così colpisci, è speso. Teletrasporto psichico: azione bonus, spendi un dado e lanci la lama a 3 m × il risultato in uno spazio libero visibile; ti teletrasporti lì."],[13,"Velo psichico","Azione di Magia: sei invisibile per 1 ora o finché non smetti; termina se infliggi danni o imponi un TS. 1 uso per riposo lungo, o spendi un dado."],[17,"Squarciare la mente","Quando fai Attacco furtivo con le lame, il bersaglio fa un TS Saggezza (CD 8 + mod. Destrezza + competenza) o è stordito per 1 minuto (ripete il TS a fine turno). 1 uso per riposo lungo, o spendi tre dadi."]]],
+"Mistificatore Arcano":["Potenzia furtività e agilità con incantesimi da mago (Intelligenza).",[[3,"Gioco di prestigio della mano magica","Lanci mano magica come azione bonus e la rendi invisibile; la controlli con azione bonus e la usi per prove di Rapidità di mano."],[3,"Incantesimi","Trucchetti: mano magica più due da mago (consigliati scheggia della mente, illusione minore); a ogni livello puoi cambiarne uno (non mano magica); un altro trucchetto al 10°. Incantesimi preparati da mago di 1° livello o superiore: tre all'inizio (consigliati charme su persone, camuffare se stesso, nube di nebbia), poi come da tabella; con un riposo lungo ne cambi uno. Slot recuperati con riposo lungo. Caratteristica: Intelligenza; puoi usare un focus arcano."],[9,"Imboscata magica","Se sei invisibile quando lanci un incantesimo su una creatura, questa ha svantaggio ai TS contro di esso in quel turno."],[13,"Ingannatore versatile","Usando Inciampo di Colpo astuto su una creatura, puoi applicarlo anche a un altro bersaglio entro 1,5 m dalla mano spettrale."],[17,"Ladro di incantesimi","Reazione quando una creatura ti lancia contro un incantesimo (o ti include nell'area): TS Intelligenza (CD dei tuoi incantesimi). Se fallisce, annulli l'effetto su di te e ne rubi la conoscenza (se è almeno di 1° livello o di un livello che puoi usare): per 8 ore è preparato per te e la vittima non può usarlo. 1 volta per riposo lungo."]]]};
+function ladro(){var L=Math.min(20,Math.max(1,n('livello'))),pb=2+Math.floor((L-1)/4),sa=Math.ceil(L/2),sc=S.sottoclasse,d=LSC[sc],h,r,i;
+h=box('Ladro','<p class="cd" style="display:block;padding:0 0 6px">Riassunti scritti con parole mie: per il testo completo vale il manuale.</p><div class="r"><b>Livello da ladro</b><button class="dot" data-a="lvM">−</button><b class="big" style="width:44px">'+L+'</b><button class="dot" data-a="lvP">+</button></div><div class="r g3"><label>Competenza<div class="big">+'+pb+'</div></label><label>Attacco furtivo<div class="big">'+sa+'d6</div></label><label>Dado Vita<div class="big">d8</div></label></div><div class="r g3"><label>Abilità con maestria<div class="big">'+(L>=6?4:2)+'</div></label><label>Effetti Colpo astuto<div class="big">'+(L>=11?2:L>=5?1:"—")+'</div></label><label>Padronanza d\'armi<div class="big">2</div></label></div>');
+r=[["Caratteristica primaria","Destrezza"],["Dado Vita","d8 per livello da ladro"],["Tiri salvezza","Destrezza e Intelligenza"],["Abilità","Quattro tra Acrobazia, Atletica, Furtività, Indagare, Inganno, Intimidire, Intuizione, Percezione, Persuasione, Rapidità di mano"],["Armi","Semplici e da guerra con proprietà accurata o leggera"],["Strumenti","Arnesi da scasso"],["Armature","Leggere"],["Equipaggiamento iniziale","A) armatura di cuoio, 2 pugnali, spada corta, arco corto, 20 frecce, faretra, arnesi da scasso, dotazione da scassinatore, 8 mo. B) 100 mo"]];
+h+=box('Tratti del ladro',r.map(function(x){return '<div class="row"><b>'+x[0]+'</b><br>'+x[1]+'</div>'}).join(''));
+r='';for(i=0;i<LFT.length;i++)if(!(cHide&&LFT[i][0]>L))r+=cf('lf'+i,LFT[i][0],LFT[i][1],LFT[i][2],L);
+h+=box('Privilegi di classe',btn('cFut',cHide?'Mostra anche i futuri':'Nascondi i futuri')+r);
+h+=box('Tabella del ladro',tab(['Liv.','Comp.','Furtivo','Privilegi'],LTB.map(function(x,j){return '<tr'+(j+1==L?' class="cur"':'')+'><td>'+(j+1)+'</td><td>+'+(2+Math.floor(j/4))+'</td><td>'+Math.ceil((j+1)/2)+'d6</td><td>'+x+'</td></tr>'})));
+h+=box('Sottoclasse',sel('sottoclasse','Scelta',[['','Nessuna'],['Assassino','Assassino'],['Furfante','Furfante'],['Lama Spirituale','Lama Spirituale'],['Mistificatore Arcano','Mistificatore Arcano']])+(d?'<p>'+d[0]+'</p>'+d[1].map(function(x,j){return cf('ls'+j,x[0],x[1],x[2],L)}).join(''):'<p>Scegli una sottoclasse dal menu per vedere i suoi privilegi.</p>'));
+if(sc=='Mistificatore Arcano')h+=box('Incantesimi del Mistificatore Arcano',tab(['Liv.','Prep.','1°','2°','3°','4°'],KM.map(function(x){return '<tr'+(x[0]==L?' class="cur"':'')+'>'+x.map(function(y,j){return '<td>'+(j>1&&!y?'—':y)+'</td>'}).join('')+'</tr>'})));
+if(sc=='Lama Spirituale')h+=box('Dadi di energia psionica',tab(['Dal livello','Dado','Quantità'],PS.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>'})));
+return h}
+var gC=pages.Classe;
+pages.Classe=function(){var cs=S.classe=='Ladro'?'Ladro':'Guerriero';return '<section><div class="box">'+sel('classe','Classe',[['Guerriero','Guerriero'],['Ladro','Ladro']])+'</div></section>'+(cs=='Ladro'?ladro():gC())};
+
+var CAT=["Origini","Generale","Stile di combattimento","Dono epico"],csub=0,tc=0,tq="";
+var TL=[
+["Abile",0,"","Competenza in tre abilità o strumenti a scelta.",1],
+["Aggressore selvaggio",0,"","Una volta per turno, quando colpisci con un'arma, tiri due volte i danni e tieni il risultato migliore."],
+["Allerta",0,"","Aggiungi la competenza all'iniziativa. Dopo il tiro puoi scambiare la tua iniziativa con quella di un alleato consenziente (non se uno dei due è incapacitato)."],
+["Fortunato",0,"","Hai punti fortuna pari alla competenza (si recuperano con il riposo lungo). 1 punto dà vantaggio a una tua prova con d20, oppure svantaggio a un tiro per colpire contro di te."],
+["Guaritore",0,"","Con una borsa del guaritore, azione di Utilizzo: una creatura entro 1,5 m può spendere un Dado Vita e recupera il tiro + competenza PF. Puoi ripetere i 1 sui dadi di cura (incantesimi e questo talento)."],
+["Iniziato alla magia",0,"","2 trucchetti e un incantesimo di 1° livello dalla lista di chierico, druido o mago (caratteristica a scelta tra Int, Sag e Car). L'incantesimo si lancia gratis 1 volta per riposo lungo; a ogni livello puoi cambiare le scelte. Ripetibile con una lista diversa.",1],
+["Lavoro manuale",0,"","Competenza in tre strumenti da artigiano, 20% di sconto sugli oggetti non magici e, dopo un riposo lungo, crei un oggetto dalla tabella Fabbricazione rapida (dura fino al riposo successivo)."],
+["Lottatore da taverna",0,"","Colpo senz'armi 1d4 contundente + mod. Forza; ripeti i 1 sui danni; competenza nelle armi improvvisate; una volta per turno, dopo un colpo senz'armi (azione di Attacco), spingi il bersaglio di 1,5 m."],
+["Musicista",0,"","Competenza in tre strumenti musicali. Dopo un riposo breve o lungo suoni una canzone che dà Ispirazione eroica a un numero di alleati pari alla competenza."],
+["Robusto",0,"","PF massimi aumentati del doppio del tuo livello quando lo prendi, poi +2 a ogni livello."],
+["Abilità impeccabile",1,"Liv. 4+","+1 a una caratteristica (max 20), competenza in un'abilità e maestria in un'abilità in cui sei già competente."],
+["Adepto elementale",1,"Liv. 4+, Incantesimi o Magia del patto","+1 a Int, Sag o Car. Scegli un tipo di danno (acido, freddo, fulmine, fuoco, tuono): i tuoi incantesimi ne ignorano la resistenza e i 1 sui dadi di danno contano come 2. Ripetibile con un tipo diverso.",1],
+["Appostato",1,"Liv. 4+, Destrezza 13+","+1 Destrezza; vista cieca 3 m; vantaggio a Furtività per Nascondersi in combattimento; se manchi mentre sei nascosto, resti nascosto."],
+["Atleta",1,"Liv. 4+, Forza o Destrezza 13+","+1 For o Des; velocità di scalata pari alla velocità; ti rialzi da prono con solo 1,5 m di movimento; salti con rincorsa di soli 1,5 m."],
+["Attore",1,"Liv. 4+, Carisma 13+","+1 Carisma; vantaggio a Inganno o Intrattenere per spacciarti per qualcun altro; imiti suoni e voci (chi ascolta fa una prova di Intuizione con CD 8 + Car + competenza)."],
+["Aumento dei punteggi di caratteristica",1,"Liv. 4+","+2 a un punteggio oppure +1 a due (massimo 20). Ripetibile.",1],
+["Bisturi da battaglia",1,"Liv. 4+","+1 For o Des; una volta per turno, con danni taglienti riduci la velocità del bersaglio di 3 m fino al tuo turno successivo; un critico tagliente dà svantaggio ai suoi attacchi fino al tuo turno successivo."],
+["Carica",1,"Liv. 4+, Forza o Destrezza 13+","+1 For o Des; Scatto dà +3 m di velocità; se ti muovi di almeno 3 m in linea retta prima di un attacco in mischia: +1d8 danni oppure spingi il bersaglio di 3 m (una volta per turno)."],
+["Cecchino magico",1,"Liv. 4+, Incantesimi o Magia del patto","+1 Int/Sag/Car; i tuoi attacchi con incantesimi ignorano mezza copertura e tre quarti; nessuno svantaggio a lanciare a 1,5 m da un nemico; +18 m alla gittata degli incantesimi con tiro per colpire (gittata almeno 3 m)."],
+["Combattente a due armi",1,"Liv. 4+, Forza o Destrezza 13+","+1 For o Des; con un'arma leggera nell'azione di Attacco, azione bonus per un attacco extra con un'altra arma da mischia non a due mani (senza mod. ai danni, salvo se negativo); estrai o rinfoderi due armi insieme."],
+["Combattente in sella",1,"Liv. 4+","+1 For, Des o Sag; in sella hai vantaggio contro creature a terra più piccole della cavalcatura; la cavalcatura non subisce danni se supera un TS Des per metà danni (metà se fallisce); puoi deviare su di te un attacco diretto alla cavalcatura."],
+["Competenza nelle armi da guerra",1,"Liv. 4+","+1 For o Des; competenza nelle armi da guerra."],
+["Condottiero ispiratore",1,"Liv. 4+, Saggezza o Carisma 13+","+1 Sag o Car; dopo un riposo breve o lungo, uno spettacolo dà fino a 6 alleati entro 9 m PF temporanei pari al tuo livello + mod. della caratteristica."],
+["Contaminazione fatata",1,"Liv. 4+","+1 Int/Sag/Car; passo velato e un incantesimo di 1° livello di divinazione o ammaliamento sono sempre preparati; ciascuno si lancia gratis 1 volta per riposo lungo."],
+["Contaminazione oscura",1,"Liv. 4+","+1 Int/Sag/Car; invisibilità e un incantesimo di 1° livello di illusione o necromanzia sono sempre preparati; ciascuno si lancia gratis 1 volta per riposo lungo."],
+["Corazze leggere",1,"Liv. 4+","+1 For o Des; competenza nelle armature leggere e negli scudi."],
+["Corazze medie",1,"Liv. 4+, Competenza armature leggere","+1 For o Des; competenza nelle armature medie."],
+["Corazze pesanti",1,"Liv. 4+, Competenza armature medie","+1 Cos o For; competenza nelle armature pesanti."],
+["Cuoco",1,"Liv. 4+","+1 Cos o Sag; competenza negli utensili da cuoco; in un riposo breve prepari un pasto: chi spende Dadi Vita recupera 1d8 PF extra (4 + competenza creature); delizie che danno PF temporanei pari alla competenza."],
+["Duellante difensivo",1,"Liv. 4+, Destrezza 13+","+1 Destrezza; con un'arma accurata, reazione quando vieni colpito in mischia: aggiungi la competenza alla CA fino al tuo turno successivo."],
+["Esperto di balestre",1,"Liv. 4+, Destrezza 13+","+1 Des; ignori la proprietà di ricarica delle balestre; nessuno svantaggio a sparare a 1,5 m da un nemico; con l'attacco extra a due armi aggiungi il mod. ai danni usando una balestra leggera."],
+["Incantatore da guerra",1,"Liv. 4+, Incantesimi o Magia del patto","+1 Int/Sag/Car; vantaggio ai TS Costituzione per mantenere la concentrazione; reazione: lanci un incantesimo (1 azione, un solo bersaglio) invece di un attacco di opportunità; componenti somatiche con le mani occupate."],
+["Incantatore rituale",1,"Liv. 4+, Int, Sag o Car 13+","+1 Int/Sag/Car; hai sempre preparati incantesimi rituali di 1° livello (pari alla competenza, uno in più a ogni aumento); Rituale rapido: lanci un rituale in tempo normale senza slot, 1 volta per riposo lungo."],
+["Lottatore",1,"Liv. 4+, Forza o Destrezza 13+","+1 For o Des; con un colpo senz'armi (azione di Attacco) puoi afferrare invece di infliggere danni; vantaggio contro chi hai afferrato; spostare una creatura afferrata di taglia uguale o inferiore non costa movimento extra."],
+["Maestria dei veleni",1,"Liv. 4+","+1 Des o Int; ignori la resistenza al veleno; competenza nelle sostanze da avvelenatore; con 1 ora e 50 mo crei dosi pari alla competenza: azione bonus per applicarla, il bersaglio fa un TS Cos (CD 8 + mod. + comp.) o subisce 2d8 danni da veleno ed è avvelenato."],
+["Maestro d'armi",1,"Liv. 4+","+1 For o Des; usi la padronanza per un tipo di arma in cui sei competente, cambiabile a ogni riposo lungo."],
+["Maestro d'armi possenti",1,"Liv. 4+, Forza 13+","+1 Forza; con un'arma pesante nell'azione di Attacco infliggi danni extra pari alla competenza; dopo un critico o dopo aver portato una creatura a 0 PF con un'arma da mischia, attacco extra come azione bonus."],
+["Maestro degli scudi",1,"Liv. 4+, Competenza negli scudi","+1 Forza; dopo un attacco in mischia colpisci con lo scudo: TS Forza (CD 8 + For + comp.) o spinto di 1,5 m oppure prono (una volta per turno); reazione: nessun danno se superi un TS Des per metà danni."],
+["Maestro delle armature medie",1,"Liv. 4+, Competenza armature medie","+1 For o Des; con armatura media aggiungi 3 invece di 2 alla CA se hai Destrezza 16 o più."],
+["Maestro delle armature pesanti",1,"Liv. 4+, Competenza armature pesanti","+1 Cos o For; con armatura pesante riduci di un valore pari alla competenza i danni contundenti, perforanti e taglienti subiti."],
+["Maestro delle armi su asta",1,"Liv. 4+, Forza o Destrezza 13+","+1 For o Des; con bastone ferrato, lancia o arma pesante con portata: azione bonus per un attacco con l'altra estremità (1d4 contundente); reazione: attacco in mischia contro una creatura entro la portata dell'arma."],
+["Martello vivente",1,"Liv. 4+","+1 For o Cos; una volta per turno, con danni contundenti sposti il bersaglio di 1,5 m (taglia al massimo una sopra la tua); un critico contundente dà vantaggio ai tuoi attacchi contro di lui fino al tuo turno successivo."],
+["Mente acuta",1,"Liv. 4+, Intelligenza 13+","+1 Int; competenza (o maestria se già competente) in Arcano, Indagare, Natura, Religione o Storia; l'azione Studio diventa azione bonus."],
+["Osservatore",1,"Liv. 4+, Int o Sag 13+","+1 Int o Sag; competenza (o maestria) in Intuizione, Indagare o Percezione; l'azione Ricerca diventa azione bonus."],
+["Rapidità",1,"Liv. 4+, Des o Cos 13+","+1 Des o Cos; velocità +3 m; Scatto ignora il terreno difficile; gli attacchi di opportunità contro di te hanno svantaggio."],
+["Resiliente",1,"Liv. 4+","+1 a una caratteristica in cui non hai competenza nei tiri salvezza, e ottieni quella competenza."],
+["Sentinella",1,"Liv. 4+, Forza o Destrezza 13+","+1 For o Des; attacco di opportunità contro chi si Disimpegna o attacca un altro bersaglio entro 1,5 m da te; se colpisci con un attacco di opportunità, la velocità del bersaglio scende a 0."],
+["Sterminatore di maghi",1,"Liv. 4+","+1 For o Des; chi si concentra e viene danneggiato da te ha svantaggio al TS di concentrazione; se fallisci un TS Int, Sag o Car puoi considerarlo superato (1 volta per riposo breve o lungo)."],
+["Stile penetrante",1,"Liv. 4+","+1 For o Des; una volta per turno, con danni perforanti ripeti il tiro di un dado di danno; un critico perforante aggiunge un dado di danno extra."],
+["Telecinesi",1,"Liv. 4+","+1 Int/Sag/Car; mano magica senza componenti, con mano invisibile e portata +9 m; azione bonus: spingi una creatura visibile entro 9 m (TS Forza, CD 8 + mod. + comp.) di 1,5 m verso di te o lontano."],
+["Telepatia",1,"Liv. 4+","+1 Int/Sag/Car; parli telepaticamente con creature visibili entro 18 m (non possono rispondere); individuazione dei pensieri sempre preparato, gratis 1 volta per riposo lungo."],
+["Tenace",1,"Liv. 4+","+1 Costituzione; vantaggio ai TS contro morte; azione bonus: spendi un Dado Vita e recuperi PF pari al risultato."],
+["Tiratore scelto",1,"Liv. 4+, Destrezza 13+","+1 Des; gli attacchi a distanza con armi ignorano mezza copertura e tre quarti; nessuno svantaggio a 1,5 m da un nemico; la lunga distanza non dà svantaggio."],
+["Combattere alla cieca",2,"Privilegio Stile di combattimento","Vista cieca con raggio di 3 m."],
+["Combattere con armi da lancio",2,"Privilegio Stile di combattimento","+2 ai danni quando colpisci a distanza con un'arma da lancio."],
+["Combattere con armi possenti",2,"Privilegio Stile di combattimento","Con un'arma da mischia impugnata a due mani (a due mani o versatile), un 1 o 2 sui dadi di danno conta come 3."],
+["Combattere con due armi",2,"Privilegio Stile di combattimento","Con l'attacco extra con arma leggera aggiungi il mod. di caratteristica ai danni."],
+["Combattere disarmato",2,"Privilegio Stile di combattimento","Colpo senz'armi 1d6 + Forza (1d8 se non impugni né armi né scudo); a inizio turno infliggi 1d4 contundenti a una creatura che stai afferrando."],
+["Difesa",2,"Privilegio Stile di combattimento","+1 alla CA se indossi un'armatura leggera, media o pesante."],
+["Duellare",2,"Privilegio Stile di combattimento","+2 ai danni con un'arma da mischia impugnata in una mano, senza altre armi."],
+["Intercettazione",2,"Privilegio Stile di combattimento","Reazione: riduci di 1d10 + competenza i danni a un bersaglio entro 1,5 m da te colpito da un nemico che vedi (serve uno scudo o un'arma semplice o da guerra)."],
+["Protezione",2,"Privilegio Stile di combattimento","Reazione con scudo: dai svantaggio ai tiri per colpire contro un bersaglio entro 1,5 m da te, fino al tuo turno successivo, se resti vicino a lui."],
+["Tiro",2,"Privilegio Stile di combattimento","+2 ai tiri per colpire con le armi a distanza."],
+["Dono dell'abilità",3,"Liv. 19+","+1 a una caratteristica (max 30); competenza in tutte le abilità; maestria in un'abilità."],
+["Dono delle abilità di combattimento",3,"Liv. 19+","+1 a una caratteristica (max 30); Mira impareggiabile: se manchi, puoi colpire comunque (poi non di nuovo fino al tuo turno successivo)."],
+["Dono del fato",3,"Liv. 19+","+1 a una caratteristica (max 30); entro 18 m tiri 2d4 e li applichi come bonus o penalità a una prova con d20 tua o di un'altra creatura. Si ricarica con l'iniziativa o con un riposo."],
+["Dono dell'offensiva irresistibile",3,"Liv. 19+","+1 For o Des (max 30); i tuoi danni contundenti, perforanti e taglienti ignorano la resistenza; con un 20 al tiro per colpire infliggi danni extra pari al punteggio della caratteristica."],
+["Dono del recupero",3,"Liv. 19+","+1 a una caratteristica (max 30); Incrollabile: a 0 PF resti a 1 e recuperi metà dei PF massimi (1 volta per riposo lungo); riserva di dieci d10 da spendere come azione bonus per curarti."],
+["Dono della resistenza all'energia",3,"Liv. 19+","+1 a una caratteristica (max 30); resistenza a due tipi di danno (cambiabili a ogni riposo lungo); reazione: devii i danni su una creatura entro 18 m (TS Des, CD 8 + Cos + comp., o 2d12 + Cos)."],
+["Dono del richiamo degli incantesimi",3,"Liv. 19+, Incantesimi","+1 Int/Sag/Car (max 30); lanciando con uno slot da 1° a 4° livello tira 1d4: se esce il livello dello slot, non viene consumato."],
+["Dono dello spirito notturno",3,"Liv. 19+","+1 a una caratteristica (max 30); in oscurità o luce fioca puoi diventare invisibile come azione bonus (finisce quando agisci) e hai resistenza a tutti i danni tranne psichici e radiosi."],
+["Dono della tempra",3,"Liv. 19+","+1 a una caratteristica (max 30); +40 PF massimi; quando recuperi PF ne recuperi altri pari al mod. Costituzione (non di nuovo fino all'inizio del turno successivo)."],
+["Dono della velocità",3,"Liv. 19+","+1 a una caratteristica (max 30); Disimpegno come azione bonus (termina l'essere afferrato); velocità +9 m."],
+["Dono del viaggio dimensionale",3,"Liv. 19+","+1 a una caratteristica (max 30); dopo l'azione di Attacco o Magia ti teletrasporti fino a 9 m in uno spazio libero visibile."],
+["Dono della vista pura",3,"Liv. 19+","+1 a una caratteristica (max 30); vista pura con raggio di 18 m."]];
+
+var PGS=[[200,"Abile","Aggressore selvaggio","Allerta"],[201,"Fortunato","Guaritore","Iniziato alla magia","Lavoro manuale"],[202,"Lottatore da taverna","Musicista","Robusto","Abilità impeccabile","Adepto elementale","Appostato","Atleta"],["202-203","Attore"],[203,"Aumento dei punteggi di caratteristica","Bisturi da battaglia","Carica","Cecchino magico","Combattente a due armi","Combattente in sella","Competenza nelle armi da guerra"],[204,"Condottiero ispiratore","Contaminazione fatata","Contaminazione oscura","Corazze leggere","Corazze medie","Corazze pesanti"],["204-205","Cuoco"],[205,"Duellante difensivo","Esperto di balestre","Incantatore da guerra","Incantatore rituale","Lottatore"],[206,"Maestria dei veleni","Maestro d'armi","Maestro d'armi possenti","Maestro degli scudi"],[207,"Maestro delle armature medie","Maestro delle armature pesanti","Maestro delle armi su asta","Martello vivente","Mente acuta","Osservatore"],["207-208","Rapidità"],[208,"Resiliente","Sentinella","Sterminatore di maghi","Stile penetrante","Telecinesi"],["208-209","Telepatia"],[209,"Tenace","Tiratore scelto","Combattere alla cieca","Combattere con armi da lancio","Combattere con armi possenti","Combattere con due armi","Combattere disarmato","Difesa","Duellare"],[210,"Intercettazione","Protezione","Tiro","Dono dell'abilità","Dono delle abilità di combattimento","Dono del fato","Dono dell'offensiva irresistibile","Dono del recupero"],[211,"Dono della resistenza all'energia","Dono del richiamo degli incantesimi","Dono dello spirito notturno","Dono della tempra","Dono della velocità","Dono del viaggio dimensionale","Dono della vista pura"]];
+var DET={"Guaritore":"Medico combattente: se hai una borsa del guaritore, con l'azione di Utilizzo ne consumi un uso e curi una creatura entro 1,5 m: può spendere uno dei suoi Dadi Vita, tirarlo e recuperare PF pari al risultato + la tua competenza. Tiro ripetuto per guarigione: quando tiri un dado per i PF ripristinati da un tuo incantesimo o da Medico combattente, puoi ripetere un 1, ma devi tenere il nuovo risultato.",
+"Iniziato alla magia":"Due trucchetti dalla lista di chierico, druido o mago; la caratteristica da incantatore (Int, Sag o Car) la scegli quando prendi il talento. Un incantesimo di 1° livello dalla stessa lista: è sempre preparato, lo lanci gratis una volta e recuperi l'uso con un riposo lungo, oppure con uno slot a tua disposizione. A ogni nuovo livello puoi sostituire una di queste scelte con un'altra dello stesso livello dalla stessa lista. Ripetibile, ma con una lista diversa ogni volta.",
+"Lavoro manuale":"Competenza in tre strumenti da artigiano a scelta dalla tabella Fabbricazione rapida. Sconto: 20% su ogni oggetto non magico che acquisti. Fabbricazione rapida: dopo un riposo lungo crei un oggetto a tua scelta dalla tabella (servono gli strumenti e la competenza); dura fino al riposo lungo successivo, poi si rompe. Tabella: conciatore, custodia o borsa; fabbro, sfere metalliche, secchio, triboli, rampino o pentola di ferro; falegname, scala a pioli o torcia; intagliatore, randello, randello pesante o bastone ferrato; inventore, campanella, pala o acciarino con pietra focaia; muratore, carrucola e paranco; tessitore, cesto, corda, rete o tenda; vasaio, brocca o lampada.",
+"Combattente in sella":"+1 For, Des o Sag (max 20). Colpo in sella: finché sei in sella hai vantaggio ai tiri per colpire contro le creature non in sella entro 1,5 m dalla cavalcatura, se sono almeno una categoria di taglia più piccole di essa. Balzo laterale: se la cavalcatura può fare un TS Destrezza per dimezzare i danni, non ne subisce se lo supera e solo metà se lo fallisce (tu devi essere in sella e nessuno dei due incapacitato). Deviazione: in sella puoi deviare su di te un attacco diretto alla cavalcatura, se non sei incapacitato.",
+"Combattente a due armi":"+1 For o Des (max 20). Combattere con due armi migliorato: quando con l'azione di Attacco attacchi con un'arma leggera, nello stesso turno puoi usare l'azione bonus per un attacco extra con un'arma diversa, purché da mischia e senza la proprietà a due mani; non aggiungi il mod. di caratteristica ai danni dell'attacco extra, a meno che sia negativo. Estrazione rapida: estrai o rinfoderi due armi senza la proprietà a due mani dove di solito ne gestiresti una.",
+"Cuoco":"+1 Cos o Sag (max 20) e competenza negli utensili da cuoco. Pasto rifocillante: durante un riposo breve cucini (servono ingredienti e utensili) per 4 + competenza creature; chi mangia e spende Dadi Vita per recuperare PF recupera 1d8 PF extra. Delizie corroboranti: con 1 ora di lavoro o alla fine di un riposo lungo prepari un numero di delizie pari alla competenza; durano 8 ore; chi ne mangia una (azione bonus) ottiene PF temporanei pari alla tua competenza.",
+"Maestria dei veleni":"+1 Des o Int (max 20). Veleno potente: nei tiri per danni da veleno ignori la resistenza al veleno del bersaglio. Creare veleni: competenza nelle sostanze da avvelenatore; con 1 ora di lavoro, quelle sostanze e 50 mo di materiali crei dosi pari alla competenza. Azione bonus: applichi una dose a un'arma o munizione; dura 1 minuto o finché infligge danni. Chi subisce danni dall'oggetto avvelenato fa un TS Costituzione (CD 8 + mod. della caratteristica aumentata + competenza), altrimenti subisce 2d8 danni da veleno ed è avvelenato fino alla fine del suo turno successivo.",
+"Esperto di balestre":"+1 Des (max 20). Ignora ricarica: per le balestre a mano, pesanti e leggere ignori la proprietà di ricarica e puoi ricaricare anche senza una mano libera. Sparo in mischia: nessuno svantaggio ai tiri per colpire con le balestre quando sei a 1,5 m da un nemico. Combattere a due armi: quando fai l'attacco extra con la proprietà leggera, aggiungi il mod. di caratteristica ai danni se usi una balestra con la proprietà leggera e il mod. non è già incluso."};
+(function(){var i,j,p;for(i=0;i<PGS.length;i++)for(j=1;j<PGS[i].length;j++)for(p=0;p<TL.length;p++)if(TL[p][0]==PGS[i][j])TL[p][5]=PGS[i][0];for(p=0;p<TL.length;p++)if(DET[TL[p][0]])TL[p][3]=DET[TL[p][0]]})();
+function tkSet(){var a=(S.tkl||"").split("|");return a[0]===""?[]:a}
+function tkN(nm){var a=tkSet(),c=0,i;for(i=0;i<a.length;i++)if(a[i]==nm)c++;return c}
+function tkHtml(){var a=tkSet(),i,h="",j,seen={};for(i=0;i<a.length;i++){if(seen[a[i]])continue;seen[a[i]]=1;for(j=0;j<TL.length;j++)if(TL[j][0]==a[i])h+='<button class="chip" data-tk="'+j+'" data-d="-1">'+a[i]+(tkN(a[i])>1?' x'+tkN(a[i]):'')+' ✕</button>'}return h?'<div>'+h+'</div>':'<p class="cd" style="display:block;padding:0">Nessun talento scelto: aggiungili dalla scheda Classe, Talenti.</p>'}
+function tlist(){var h="",i,t,c;for(i=0;i<TL.length;i++){t=TL[i];if(tc&&t[1]!=tc-1)continue;if(tq&&t[0].toLowerCase().indexOf(tq)<0)continue;c=tkN(t[0]);h+='<div class="cf"><button class="sp" data-cl="t'+i+'"><span class="ar">'+(cop["t"+i]?"▾":"▸")+'</span> '+t[0]+(c?' ✓':'')+'<span class="tg">'+CAT[t[1]]+'</span></button><div class="cd" style="display:'+(cop["t"+i]?"block":"none")+'">'+(t[2]?'<b>Prerequisito:</b> '+t[2]+'<br>':'')+t[3]+'<p class="pg">Manuale: cap. 5, pag. '+t[5]+'</p><div><button class="b" data-tk="'+i+'" data-d="1"'+(c&&!t[4]?' style="display:none"':'')+'>Prendi</button>'+(c?'<button class="b" data-tk="'+i+'" data-d="-1">Togli</button>':'')+'</div></div></div>'}return h||'<p>Nessun talento trovato.</p>'}
+function talenti(){var c="",i,f=["Tutti","Origini","Generali","Stile","Doni epici"];for(i=0;i<f.length;i++)c+='<button class="chip'+(tc==i?' on':'')+'" data-tc="'+i+'">'+f[i]+'</button>';
+return box('I miei talenti',tkHtml())+box('Cerca','<label>Nome del talento<input data-tq="1" value="'+esc(tq)+'"></label><div>'+c+'</div>')+box('Lista dei talenti (riassunti con parole mie)','<div id="tlist">'+tlist()+'</div>')}
+document.addEventListener('input',function(e){if(e.target.getAttribute&&e.target.getAttribute('data-tq')){tq=e.target.value.toLowerCase().replace(/^\s+|\s+$/g,'');document.getElementById('tlist').innerHTML=tlist()}});
+var cl2=pages.Classe;
+pages.Classe=function(){return '<section><div class="r"><button class="chip'+(csub==0?' on':'')+'" data-a="cC">📖 Classe</button><button class="chip'+(csub==1?' on':'')+'" data-a="cT">⭐ Talenti</button><button class="chip'+(csub==2?' on':'')+'" data-a="cR">📋 Riepilogo</button></div></section>'+(csub==2?riepilogo():csub==1?talenti():cl2())};
+
+var NUM={"Difesa":"+1 alla CA con armatura","Duellare":"+2 ai danni con arma da mischia a una mano","Tiro":"+2 ai tiri per colpire a distanza","Combattere con armi da lancio":"+2 ai danni con armi da lancio","Rapidità":"+3 m di velocità","Dono della velocità":"+9 m di velocità","Robusto":"PF massimi +2 per ogni livello","Dono della tempra":"+40 PF massimi","Maestro delle armature medie":"CA con armatura media: +3 invece di +2 (Des 16+)","Maestro delle armature pesanti":"Danni fisici subiti ridotti della competenza (armatura pesante)","Allerta":"Iniziativa: aggiungi la competenza","Appostato":"Vista cieca 3 m","Combattere alla cieca":"Vista cieca 3 m","Dono della vista pura":"Vista pura 18 m","Telepatia":"Parli telepaticamente entro 18 m","Fortunato":"Punti fortuna pari alla competenza","Carica":"Scatto +3 m; +1d8 danni in carica","Competenza nelle armi da guerra":"Competenza nelle armi da guerra","Corazze leggere":"Competenza armature leggere e scudi","Corazze medie":"Competenza armature medie","Corazze pesanti":"Competenza armature pesanti","Atleta":"Velocità di scalata pari alla velocità","Tenace":"Vantaggio ai TS contro morte","Resiliente":"Competenza in un TS aggiuntivo","Combattere con armi possenti":"1 e 2 sui dadi di danno contano 3 (due mani)","Combattere disarmato":"Senz'armi 1d6 + For (1d8 senza armi né scudo)","Dono dello spirito notturno":"Al buio: invisibile e resistenza ai danni (no psichici e radiosi)","Maestro d'armi possenti":"Arma pesante: danni extra pari alla competenza","Stile penetrante":"Perforanti: ripeti un dado di danno (1 volta per turno)"};
+function bonusTal(){var a=tkSet(),i,seen={},r="";for(i=0;i<a.length;i++){if(seen[a[i]])continue;seen[a[i]]=1;if(NUM[a[i]])r+='<div class="row">'+a[i]+': <b>'+NUM[a[i]]+'</b></div>'}return (r||'<p class="cd" style="display:block;padding:0">Nessun bonus numerico dai talenti scelti.</p>')+'<p class="pg">Gli altri talenti hanno effetti descrittivi: li trovi nella lista Talenti, più sotto.</p>'}
+var HE;function hud(){HE=HE||{pf:document.getElementById('hpf'),ca:document.getElementById('hca'),ini:document.getElementById('hini'),vel:document.getElementById('hvel')};HE.pf.textContent=n('pf')+'/'+n('pfMax');HE.ca.textContent=S.ov_ca!==undefined?n('ov_ca'):caTot();HE.ini.textContent=sg(S.ov_ini!==undefined?n('ov_ini'):mod('des')+n('iniB'));HE.vel.textContent=v('vel')?v('vel')+' m':'—'}
+function riepilogo(){var L=Math.min(20,Math.max(1,n('livello'))),pb=S.ov_bc!==undefined?n('ov_bc'):2+Math.floor((L-1)/4),h,i,j,t,a,r,cn=S.classe=='Ladro'?'Ladro':'Guerriero',ft=cn=='Ladro'?LFT:FT,sd=cn=='Ladro'?LSC:SCL,sc=S.sottoclasse,nm,c,e,ca,ini,pp,x;
+ca=S.ov_ca!==undefined?n('ov_ca'):caTot();ini=S.ov_ini!==undefined?n('ov_ini'):mod('des')+n('iniB');pp=S.ov_pp!==undefined?n('ov_pp'):10+mod('sag')+pb*n('ab_Percezione')+n('ppB');
+r=[['Livello',L],['Classe',cn+(sc&&sd[sc]?' ('+sc+')':'')],['Competenza','+'+pb],['Classe Armatura',ca],['Iniziativa',sg(ini)],['Percezione passiva',pp],['Velocità',S.vel||'—'],['PF massimi',S.pfMax||'—']];
+h=box('Valori attuali',r.map(function(y){return '<div class="row"><b>'+y[0]+'</b>: '+y[1]+'</div>'}).join(''));
+h+=box('Bonus dai talenti',bonusTal());
+h+=box('Specie','<p class="cd" style="display:block;padding:0">'+(S.specie?'<b>'+esc(S.specie)+'</b><br>':'')+'I tratti della specie non sono ancora nella scheda: si aggiungono con il capitolo del manuale.</p>');
+r='';for(i=0;i<ft.length;i++)if(ft[i][0]<=L)r+=cf('rf'+i,ft[i][0],ft[i][1],ft[i][2],L);
+h+=box('Privilegi di '+cn.toLowerCase()+' attivi',r);
+if(sc&&sd[sc]){r='';for(i=0;i<sd[sc][1].length;i++){x=sd[sc][1][i];if(x[0]<=L)r+=cf('rs'+i,x[0],x[1],x[2],L)}h+=box('Sottoclasse: '+sc,r||'<p>Nessun privilegio sbloccato a questo livello.</p>')}
+a=tkSet();r='';t={};for(i=0;i<a.length;i++){if(t[a[i]])continue;t[a[i]]=1;for(j=0;j<TL.length;j++)if(TL[j][0]==a[i])r+=cf('rt'+j,0,a[i]+(tkN(a[i])>1?' x'+tkN(a[i]):''),(TL[j][2]?'<b>Prerequisito:</b> '+TL[j][2]+'<br>':'')+TL[j][3],L)}
+h+=box('Talenti',r||'<p>Nessun talento scelto.</p>');
+r='';for(i=0;i<SL.length;i++){nm=S[ef(SL[i][0],'n')];if(!nm)continue;c=SL[i][0];x='';
+if(c=='arm')x=({L:'leggera',M:'media',P:'pesante'}[S.eq_arm_t]||'')+(n('eq_arm_b')?', CA base '+n('eq_arm_b'):'')+(n('eq_arm_m')?', magico '+sg(n('eq_arm_m')):'');
+else if(c=='scu')x='+'+(2+n('eq_scu_m'))+' CA';
+else if(c.charAt(0)=='w'){e=arma(c);x='attacco '+sg(e.a)+', danni '+e.d}
+else x=(n(ef(c,'c'))?sg(n(ef(c,'c')))+' CA':'')+(S[ef(c,'o')]?(n(ef(c,'c'))?' · ':'')+esc(S[ef(c,'o')]):'');
+r+='<div class="row"><b>'+SL[i][1]+':</b> '+esc(nm)+(x?' — '+x:'')+'</div>'}
+if(n('caExtra'))r+='<div class="row"><b>Altri bonus alla CA:</b> '+sg(n('caExtra'))+'</div>';
+h+=box('Equipaggiamento',r||'<p>Nessun oggetto equipaggiato.</p>');
+r='';for(i=0;i<CO.length;i++)if(S['co'+i])r+='<div class="row">'+CO[i]+'</div>';
+if(n('indeb'))r+='<div class="row"><b>Indebolimento '+n('indeb')+':</b> −'+2*n('indeb')+' ai tiri con il d20 e velocità ridotta di '+(1.5*n('indeb')).toString().replace('.',',')+' m</div>';
+h+=box('Condizioni e malus',r||'<p>Nessuna condizione attiva.</p>');
+return h}
+pages.Combattimento=function(){var q='',i,c='',w='';[-5,-1,1,5].forEach(function(x){q+='<button class="b" data-hp="'+x+'">'+sg(x)+'</button>'});for(i=0;i<CO.length;i++)c+='<button class="chip'+(S['co'+i]?' on':'')+'" data-co="'+i+'">'+CO[i]+'</button>';
+for(i=0;i<6;i++)w+='<div class="r row">'+inp('wn'+i,'Nome')+inp('wb'+i,'Bonus att. / CD')+inp('wd'+i,'Danni e tipo')+inp('wo'+i,'Note')+'</div>';
+return box('Vita','<div id="bar"><i></i></div><div class="big" data-o="vita"></div><div class="r">'+q+'</div><div class="r g3">'+inp('pf','Attuali',1)+inp('pfMax','Massimi',1)+inp('pfT','Temporanei',1)+'</div><div class="r">'+inp('delta','Altra quantità',1)+btn('danno','Danni')+btn('cura','Cura')+'</div>')
++box('Difesa','<div class="r">'+ovi('ca','Classe Armatura')+'</div><div class="r g3">'+inp('dvTipo','Dado Vita (es. d8)')+inp('dvMax','Dadi Vita',1)+inp('dvSp','Spesi',1)+'</div><div class="r"><b>TS morte, successi</b>'+pips('ok',3)+'</div><div class="r"><b>TS morte, fallimenti</b>'+pips('ko',3)+'</div>'+btn('breve','Riposo breve')+btn('lungo','Riposo lungo'),'h')
++arme()+box('Condizioni',c+'<div class="r"><b>Indebolimento</b>'+pips('indeb',6)+'</div>','h')+box('Concentrazione',inp('conc','Incantesimo attivo')+btn('fine','Termina'),'h')+risorse()
++box('Talenti',tkHtml()+area('talenti','Note sui talenti'),'h')+box('Tratti della specie',area('tratti','Tratti'),'h')+box('Privilegi di classe',area('priv','Note sui privilegi e sugli usi rimasti'))+box('Altri attacchi',cf('am',0,'Attacchi e trucchetti manuali',w,0))};
+z2=function(){var h='',c=cnt('nObj',4),i;for(i=0;i<c;i++)h+='<div class="line inv">'+inp('on'+i,'Oggetto')+inp('oq'+i,'Qtà',1)+inp('op'+i,'Peso (kg)')+xb('obj',i)+'</div>';
+return box('Monete','<div class="line coins">'+coin('mr','Rame')+coin('ma','Argento')+coin('me','Electrum')+coin('mo','Oro')+coin('mp','Platino')+'</div><div class="r g3">'+inp('mq','Quantità',1)+'<label>Moneta<select data-k="mt">'+['mo','ma','mr','me','mp'].map(function(k){return '<option value="'+k+'"'+(S.mt==k?' selected':'')+'>'+k.toUpperCase()+'</option>'}).join('')+'</select></label></div>'+btn('incassa','Aggiungi')+btn('spendi','Spendi'))+box('Inventario',h+'<p>Peso totale: <b data-o="peso"></b></p>'+btn('piuO','Aggiungi oggetto'))+box('Note sugli oggetti',area('equip','Oggetti')+'<b>Sintonia con oggetti magici</b><div class="r g3">'+inp('s1','Oggetto 1')+inp('s2','Oggetto 2')+inp('s3','Oggetto 3')+'</div>')};
+nt=function(){return box('Diario di sessione',area('diario','Appunti'))+box('Personaggi',area('png','Nomi e ruoli'),'t')+box('Luoghi',area('luoghi','Luoghi'),'t')+box('Missioni',area('missioni','Missioni'),'t')+box('Storia e personalità',area('storia','Storia')+inp('allin','Allineamento'),'h')+box('Aspetto',area('aspetto','Descrizione'),'h')+box('Lingue',area('lingue','Lingue conosciute'))};
+var act={
+stM:function(){S.stile=''},stF:function(){S.stile='med';S.bg=12;S.col='#9b2226'},
+cC:function(){csub=0},cT:function(){csub=1},cR:function(){csub=2},
+lvM:function(){S.livello=Math.max(1,n('livello')-1)},lvP:function(){S.livello=Math.min(20,n('livello')+1)},cFut:function(){cHide=!cHide},
+zEq:function(){zsub='eq'},zInv:function(){zsub='inv'},
+svuota:function(){var k,p='eq_'+slotSel+'_';for(k in S)if(k.indexOf(p)==0)delete S[k]},
+piuC:function(){S.nCons=cnt('nCons',3)+1},
+incassa:function(){S.den=rame()+Math.round(Math.max(0,n('mq'))*VAL[S.mt||'mo']);S.mq=''},
+spendi:function(){var t=rame()-Math.round(Math.max(0,n('mq'))*VAL[S.mt||'mo']);if(t<0){toast('Monete insufficienti');return true}S.den=t;S.mq=''},
+viaTab:function(){delete S.tab},
+rino:function(){rino=!rino},
+zP:function(){S.zoom=.87},
+zA:function(){S.zoom=1},zB:function(){S.zoom=1.1},zC:function(){S.zoom=1.2},
+nuovo:function(){if(!confirm('Cancellare tutti i dati del personaggio?'))return true;S={nomeScheda:S.nomeScheda,bg:S.bg,col:S.col,chiaro:S.chiaro,zoom:S.zoom}},
+filtro:function(){soloC=!soloC},
+fine:function(){S.conc=''},
+piuR:function(){S.nRis=Math.max(3,n('nRis'))+1},
+piuO:function(){S.nObj=cnt('nObj',4)+1},
+togli:function(){delete S.rit},
+danno:function(){hurt(Math.max(0,n('delta')))},
+cura:function(){heal(Math.max(0,n('delta')))},
+breve:function(){for(var i=0;i<Math.max(3,n('nRis'));i++)if(S['rr'+i]=='B')S['ru'+i]=0;toast('Riposo breve: privilegi ricaricati. Spendi i Dadi Vita.')},
+lungo:function(){if(!confirm('Riposo lungo?'))return true;S.pf=n('pfMax');S.pfT=0;S.dvSp=0;S.ok=0;S.ko=0;S.conc='';S.indeb=Math.max(0,n('indeb')-1);var i;for(i=0;i<9;i++)S['slot'+i]=0;for(i=0;i<Math.max(3,n('nRis'));i++)S['ru'+i]=0},
+piu:function(){S.nInc=cnt('nInc',8)+1},
+esporta:function(){var e=document.getElementById('io');e.value=JSON.stringify(S);e.focus();e.setSelectionRange(0,e.value.length);try{navigator.clipboard.writeText(e.value);toast('Copiato negli appunti')}catch(x){}return true},
+importa:function(){try{var o=JSON.parse(document.getElementById('io').value);if(!o||typeof o!='object')throw 1;if(confirm('Sostituire la scheda attuale?')){S=o}else return true}catch(e){alert('Testo non valido: incolla il testo completo ottenuto con Esporta.');return true}}};
+document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var x,o=t.getAttribute('data-o');last='';
+if(x=t.getAttribute('data-dado')){tira(+x);return}
+if((x=t.getAttribute('data-bg'))!==null){snap();S.bg=+x;save();draw();return}
+if(x=t.getAttribute('data-cl')){var dv=t.nextSibling,ap2=dv.style.display=='none';dv.style.display=ap2?'block':'none';t.querySelector('.ar').textContent=ap2?'▾':'▸';cop[x]=ap2;return}
+if((x=t.getAttribute('data-tk'))!==null){snap();var ti=+x,tn=TL[ti][0],ta=tkSet(),tx=ta.indexOf(tn);if(+t.getAttribute('data-d')>0){if(tx<0||TL[ti][4])ta.push(tn)}else if(tx>=0)ta.splice(tx,1);S.tkl=ta.join('|');save();draw();return}
+if((x=t.getAttribute('data-tc'))!==null){tc=+x;draw();return}
+if(x=t.getAttribute('data-slot')){slotSel=x;draw();return}
+if(t.id=='undo'){if(hist.length){var im={rit:S.rit,tab:S.tab};S=JSON.parse(hist.pop());S.rit=im.rit;S.tab=im.tab;save();draw();toast('Modifica annullata')}else toast('Niente da annullare');return}
+if((x=t.getAttribute('data-sp'))!==null){ap[x]=!ap[x];draw();return}
+if(t.getAttribute('data-a')=='ingr'){t.classList.toggle('full');return}
+if(!t.getAttribute('data-t')&&t.getAttribute('data-a')!='filtro')snap();
+if(x=t.getAttribute('data-del')){x=x.split(':');togli(x[0],+x[1]);save();draw();return}
+if((x=t.getAttribute('data-cons'))!==null){S['pq'+x]=Math.max(0,n('pq'+x)+(+t.getAttribute('data-d')));save();draw();return}
+if((x=t.getAttribute('data-hp'))!==null){if(+x<0)hurt(-x);else heal(+x);save();if(t.closest&&t.closest('#hud')){['pf','pfT'].forEach(function(f){var e=$q('[data-k="'+f+'"]');if(e)e.value=S[f]===undefined?'':S[f]});calc()}else draw();return}
+if((x=t.getAttribute('data-co'))!==null){S['co'+x]=!S['co'+x];save();draw();return}
+if((x=t.getAttribute('data-usa'))!==null){S['ru'+x]=Math.min(n('rm'+x),n('ru'+x)+1);save();calc();return}
+if((x=t.getAttribute('data-rec'))!==null){S['ru'+x]=Math.max(0,n('ru'+x)-1);save();calc();return}
+if(x=t.getAttribute('data-col')){S.col=x;save();draw();return}var k;
+if(k=t.getAttribute('data-t')){cur=k;draw();window.scrollTo(0,0);return}
+if(k=t.getAttribute('data-p'))S[k]=(n(k)+1)%(+t.getAttribute('data-max')+1);
+else if(k=t.getAttribute('data-pip')){var i=+t.getAttribute('data-i');S[k]=n(k)==i?i-1:i}
+else{k=t.getAttribute('data-a');if(!act[k]||act[k]())return}
+save();draw()});
+draw();
+function ok(){document.getElementById('off').textContent='✓ Pronta per l’uso senza Internet'}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');navigator.serviceWorker.ready.then(ok)}
+var c=window.applicationCache;
+if(c){if(c.status==1)ok();c.addEventListener('cached',ok);c.addEventListener('noupdate',ok);c.addEventListener('updateready',ok)}
+})();
+</script></body></html>
